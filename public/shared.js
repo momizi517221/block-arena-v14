@@ -204,7 +204,7 @@ function room8(x,z,w,d,y,h=3.6,level=G.mid){let t=.24;for(let s of [-1,1]){let z
 function sky(){
  // Rev29 phase 1: integrated terminal structural redesign; no decorative architecture yet.
  st={id:'skypark',name:'スカイパーク',walls:[],platforms:[],ramps:[],spawns:[[0,-32]],targets:[],bounds:[-38,38,-35,35],zones:[],desc:'Rev40：ホームのロッカー移設と中央広場・商業施設のロッカー増設。',minGround12:-.8,track29:[[-29.4,-25.4],[-18.4,-14.4]]};V=[];portFaces=[];
- const concrete=[.64,.67,.70],deckCol=[.67,.70,.73],dark=[.32,.36,.40],metal=[.41,.48,.54],cyan=[.10,.84,1],glass=[.49,.68,.77];
+ const concrete=[.83,.86,.89],deckCol=[.87,.89,.92],dark=[.32,.36,.40],metal=[.41,.48,.54],cyan=[.10,.84,1],glass=[.67,.87,.97];
  // Full rectangular lower foundation. The track beds are exactly 0.8 m below the platform.
  block(0,0,76,70,.8,-1.6,dark,'foundation29');
  for(let [a,b] of [[-38,-29.4],[-25.4,-18.4],[-14.4,38]])block((a+b)/2,0,b-a,70,.8,-.8,concrete,'ground29');
@@ -236,7 +236,7 @@ function sky(){
  stair24(-12.2,2,-12.2,12,3.4,0);
  // Central ground: keep a continuous perimeter vehicle lane surrounding the long passenger island.
  // Pedestrian island and lane marking stay at the same height during blockout.
- let road=[.30,.33,.36],island=[.59,.62,.65];
+ let road=[.48,.51,.55],island=[.80,.83,.86];
  function rounded29(cx,cz,rx,rz,r,col,y){let pts=[];for(let [sx,sz,a0] of [[1,1,0],[-1,1,Math.PI/2],[-1,-1,Math.PI],[1,-1,Math.PI*1.5]])for(let i=0;i<=12;i++){let a=a0+i*Math.PI/24;pts.push([cx+sx*(rx-r)+r*Math.cos(a),y,cz+sz*(rz-r)+r*Math.sin(a)]);}for(let i=0;i<pts.length;i++)tri([cx,y,cz],pts[i],pts[(i+1)%pts.length],col);}
  rounded29(2.8,-7,8.8,24,5.0,road,.008);rounded29(2.8,-7,3.3,16.6,3.0,island,.012);
  for(let z=-23;z<=8;z+=4)for(let x of [-2.85,8.45])floor(x,z,.09,1.9,[.89,.91,.90],.016);
@@ -267,7 +267,7 @@ function sky(){
 
 
  // Rev30 phase 2: architectural envelope. No trains, buses, furniture, signs or loose decorative panes yet.
- const shell30=[.68,.72,.75], frame30=[.29,.39,.46], roof30=[.54,.68,.75], roofAlt30=[.61,.74,.80];
+ const shell30=[.68,.72,.75], frame30=[.46,.57,.66], roof30=[.73,.89,.98], roofAlt30=[.85,.95,1];
  const architecture30=[];
  // Integrated long-span vaulted roof. Every arch ends on a continuous structural column line.
  // Roof mesh and collision share the same segment bounds. No roof geometry outside the stage.
