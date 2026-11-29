@@ -94,7 +94,7 @@ function bus75(x,z){block(x,z,2.3,6.5,2.35,0,C.white);cube(x,z,2.35,6.55,.27,.4,
 function hvac75(x,z,y){block(x,z,1.65,1.1,.85,y,C.stone);cube(x,z-.56,1.4,.035,.55,y+.17,C.dark);for(let k=0;k<5;k++)cube(x,z-.585,1.3,.025,.035,y+.22+k*.1,C.stone)}
 function training(){
  const w=48,d=54,white=[.79,.84,.89],navy=[.15,.22,.32],grey=[.38,.44,.52],cyan=[.15,.78,.94],orange=[.98,.55,.20],floorCol=[.39,.46,.55];
- st={id:'training',name:'VIRTUAL LAB',walls:[],platforms:[],ramps:[],spawns:[[0,-18,0]],targets:[],bounds:[-16,32,-20,34],zones:[],desc:'仮想戦闘訓練施設。武器に体が触れると自動装備。初期CLASSIC ARENAの障害物配置。右の射撃レンジと手前の武器展示。移動BOTを撃破すると自動復活。',weaponRacks83:[],dummyPoints83:[]};V=[];
+ st={id:'training',name:'VIRTUAL LAB',walls:[],platforms:[],ramps:[],spawns:[[0,-17,0]],targets:[],bounds:[-16,32,-20,34],zones:[],desc:'仮想戦闘訓練施設。武器に体が触れると自動装備。屋内型訓練施設。スポーン区画、武器取得、立体移動、射撃レンジ。移動BOTを撃破すると自動復活。',weaponRacks83:[],dummyPoints83:[]};V=[];
  // Ground markings are composed into non-overlapping rectangles, then emitted once.
  function paint88(list,x,z,W,D,col){let l=x-W/2,r=x+W/2,n=z-D/2,f=z+D/2,out=[];for(let q of list){let [a,b,c,d,k]=q,L=Math.max(a,l),R=Math.min(b,r),N=Math.max(c,n),F=Math.min(d,f);if(R-L<=1e-7||F-N<=1e-7){out.push(q);continue;}if(a<L-1e-7)out.push([a,L,c,d,k]);if(R<b-1e-7)out.push([R,b,c,d,k]);if(c<N-1e-7)out.push([L,R,c,N,k]);if(F<d-1e-7)out.push([L,R,F,d,k]);}out.push([l,r,n,f,col]);list.splice(0,list.length,...out);}
  function flush88(list,y){for(let [a,b,c,d,k] of list)floor((a+b)/2,(c+d)/2,b-a,d-c,k,y);}
@@ -106,18 +106,24 @@ function training(){
  function wall(x,z,W,D,H,col=white){block(x,z,W,D,H,0,col);cube(x,z,W+.025,D+.025,.10,H,navy);cube(x,z,W+.035,D+.035,.07,.08,orange);}
  function obstacle(x,z,W,D,H){wall(x,z,W,D,H,grey);cube(x,z,W*.8,D*.8,.04,H+.10,white);}
  function platform(x,z,W,D,Y){deck(x,z,W,D,Y,navy);floor(x,z,W-.25,D-.25,grey,Y+.018);for(let e of [-1,1])floor(x+e*(W/2-.17),z,.12,D-.25,cyan,Y+.024)}
- panel(0,-15,20,8,[.19,.26,.35]);zone('武器に触れて装備',0,-15,20,8,2.6);
- ['smg','shotgun','assault','sniper'].forEach((id,i)=>{let x=(i-1.5)*4,z=-15;paint(x,z,2.8,2,navy);paint(x,z,2.55,1.75,cyan);paint(x,z,2.28,1.48,[.21,.36,.49]);st.weaponRacks83.push({id,x,z,y:.93});});
+ panel(0,-16.7,23,5.3,[.16,.24,.34]);
+ panel(0,-10.8,23,5.5,[.19,.26,.35]);zone('武器に触れて装備',0,-10.8,23,5.5,2.6);
+ for(let x=-9;x<=9;x+=2){paint(x,-17,.95,1.15,[.23,.39,.49]);paint(x,-17,.72,.92,[.17,.27,.38]);}
+ for(let x of [-11.2,11.2]){paint(x,-16.7,.22,4.7,cyan);paint(x,-10.8,.22,4.9,cyan);}
+ for(let z of [-14,-8]){paint(0,z,23,.10,cyan);for(let x of [-10,10])paint(x,z,1.5,.24,orange);}
+ zone('スポーン',0,-16.7,23,5.3,2.6);
+ ['smg','shotgun','assault','sniper'].forEach((id,i)=>{let x=(i-1.5)*4,z=-10.8;paint(x,z,2.8,2,navy);paint(x,z,2.55,1.75,cyan);paint(x,z,2.28,1.48,[.21,.36,.49]);st.weaponRacks83.push({id,x,z,y:.93});});
  panel(24,12,14,40,[.23,.30,.40]);zone('射撃レンジ',24,12,14,40,3.4);
  for(let x of [19,22.3,25.7,29]){paint(x,-6,2.8,.14,orange);for(let j of [0,6,14,24])paint(x,j,2.8,.085,white);}
  for(let [x,z] of [[19,0],[22.3,6],[25.7,14],[29,24]])st.targets.push([x,z,0]);
- panel(0,12,31.5,43.5,[.39,.45,.53]);zone('CLASSIC ARENA・自由戦闘',0,12,32,44,4.8);
+ panel(0,13,31.5,41.5,[.39,.45,.53]);zone('CLASSIC ARENA・自由戦闘',0,12,32,44,4.8);
  // Flat blue perimeter, no geometry above floor and no solid outer wall.
  for(let x of [-15.8,31.8])paint(x,7,.4,54,cyan);
  for(let z of [-19.8,33.8])paint(8,z,48,.4,cyan);
  st.patrolTargets85=[];st.jumpPads85=[];
  // Original BLOCK ARENA-inspired blockout: staggered independent boxes, not a uniform row of buildings.
- const rows=defaultTraining89;
+ // Adjacent terraces: four independent approaches, .55 m rise at each jump.
+ const rows=[[0,12,1.65,4,4],[0,8.5,1.10,4,3],[0,5.5,.55,4,3],[0,15.5,1.10,4,3],[0,18.5,.55,4,3],[-3.5,12,1.10,3,4],[-6.5,12,.55,3,4],[3.5,12,1.10,3,4],[6.5,12,.55,3,4],[-10,0,.65,3,3],[9,1,.8,3,3],[-10,23,.65,4,3],[-10,26,1.25,4,3],[9,24,.65,3,3],[9,27,1.2,3,3],[0,29,.8,4,2]];
  for(let i=0;i<rows.length;i++){let [x,z,y,W,D]=rows[i];
    block(x,z,W,D,y,0,y>=2.5?[.68,.75,.82]:y>=1.8?[.53,.64,.73]:[.43,.54,.64]);
    let roof88=[];paint88(roof88,x,z,W-.18,D-.18,[.30,.38,.47]);
@@ -136,16 +142,23 @@ function training(){
 
 
  // V80 reconstruction: visual-only facility finish; preserve pickup and combat collision.
- const glyph80={"A":["000100","001100","001010","010010","011110","010001","010001","100001"],"B":["11110","10001","10001","10010","11111","10001","10001","11110"],"C":["001110","010001","100001","100000","100000","100001","010001","011110"],"D":["111100","100010","100001","100001","100001","100001","100010","111100"],"E":["11111","10000","10000","10000","11110","10000","10000","11111"],"F":["11111","10000","10000","10000","11110","10000","10000","10000"],"G":["001110","010011","100001","100000","100111","100001","010011","011101"],"H":["100001","100001","100001","100001","111111","100001","100001","100001"],"I":["1","1","1","1","1","1","1","1"],"J":["0001","0001","0001","0001","0001","1001","1001","0110"],"K":["10001","10010","10100","10100","11100","10100","10010","10001"],"L":["10000","10000","10000","10000","10000","10000","10000","11111"],"M":["1100011","1100011","1100011","1010101","1010101","1010101","1011001","1001001"],"N":["11001","11001","11001","10101","10101","10101","10011","10011"],"O":["0011100","0100010","1000001","1000001","1000001","1000001","0100010","0011100"],"P":["11110","10001","10001","10001","11110","10000","10000","10000"],"Q":["0011100","0100010","1000001","1000001","1000001","1000001","0100010","0011111"],"R":["11110","10001","10001","10001","11110","10011","10001","10001"],"S":["01110","10001","10000","01000","00111","00001","10001","01110"],"T":["11111","00100","00100","00100","00100","00100","00100","00100"],"U":["10001","10001","10001","10001","10001","10001","10001","01110"],"V":["100001","010001","010001","010010","001010","001010","001100","000100"],"W":["100011001","010011001","010011001","010101001","010101010","010100110","001100110","001000110"],"X":["10001","10010","01010","01100","01100","01010","10010","10001"],"Y":["10001","10001","01010","01010","00100","00100","00100","00100"],"Z":["11111","00001","00010","00100","00100","01000","10000","11111"],"0":["01110","11011","10001","10001","10001","10001","11011","01110"],"1":["011","101","001","001","001","001","001","001"],"2":["00110","01001","00001","00001","00010","00100","01000","11111"],"3":["01110","10001","00001","00110","00001","10001","10001","01110"],"4":["000010","000110","001010","001010","010010","111111","000010","000010"],"5":["01111","10000","10000","10110","11001","00001","10001","01110"],"6":["01110","01001","10001","11110","10001","10001","10001","01110"],"7":["11111","00001","00010","00010","00100","00100","01000","01000"],"8":["01110","10001","10001","01110","10001","10001","10001","01110"],"9":["01110","10001","10001","10001","01111","10001","10010","01110"]," ":["000"],"-":["11"]};
- function label80(str,x,z,W,H,y,col=white){let g=[...str].map(c=>glyph80[c]||glyph80[' ']),n=g.reduce((a,v)=>a+v[0].length+1,0)-1,sz=Math.min(W/n,H/8),u=-n*sz/2;for(let v of g){for(let j=0;j<v.length;j++){let line=v[j];for(let k=0;k<line.length;){if(line[k]!=='1'){k++;continue;}let e=k+1;while(line[e]==='1')e++;let a=x+u+k*sz,b=x+u+e*sz,c=z+(j-4)*sz,f=c+sz*.9;quad([a,y,c],[b,y,c],[b,y,f],[a,y,f],col);k=e;}}u+=(v[0].length+1)*sz;}}
  const ice=[.78,.94,1],deep=[.11,.18,.26];
- for(let r of st.weaponRacks83){let {x,z,id}=r;cube(x,z,2.22,1.42,.12,.025,deep);cube(x,z,2.08,1.28,.045,.145,cyan);cube(x,z,1.96,1.16,.035,.190,navy);label80({smg:'SMG',shotgun:'SHOTGUN',assault:'ASSAULT',sniper:'SNIPER'}[id],x,z-1.48,2.7,.34,.025,ice);}
- for(let x of [19,22.3,25.7,29]){paint(x,12,.055,32,[.34,.55,.67]);for(let z of [-3,3,9,17,27]){paint(x,z,2.55,.045,[.40,.50,.59]);}label80(String([19,22.3,25.7,29].indexOf(x)+1),x,-7,1,.6,.025,orange);}
+ for(let r of st.weaponRacks83){let {x,z,id}=r;cube(x,z,2.22,1.42,.12,.025,deep);cube(x,z,2.08,1.28,.045,.145,cyan);cube(x,z,1.96,1.16,.035,.190,navy);}
+ for(let x of [19,22.3,25.7,29]){paint(x,12,.055,32,[.34,.55,.67]);for(let z of [-3,3,9,17,27]){paint(x,z,2.55,.045,[.40,.50,.59]);}}
  for(let x of [17.3,30.7]){paint(x,12,.12,39,cyan);for(let z of [-5,5,15,25]){paint(x,z,.65,.32,orange);}}
- label80('FIRING RANGE',24,-9,10,.75,.025,ice);
- label80('WEAPON LAB',0,-18,9,.48,.025,ice);
- label80('CLASSIC ARENA',0,-10.5,11,.52,.025,ice);
- for(let x of [-9,9]){paint(x,-15,.18,5,cyan);paint(x,-15,.55,.18,orange);}
+ 
+ 
+ 
+ for(let x of [-9,9]){paint(x,-10.8,.18,4.7,cyan);paint(x,-10.8,.55,.18,orange);}
+ // Enclosed facility. Solid shell; inset decorative trim stays outside travel lanes.
+ const shell=[.23,.29,.38],trim=[.44,.53,.64],light=[.28,.88,1];
+ for(let x of [-15.8,31.8]){block(x,7,.4,54,8.2,0,shell,'facilityWall');cube(x+(x<0?.23:-.23),7,.045,53,.13,2.8,light);cube(x+(x<0?.23:-.23),7,.045,53,.11,6.9,light);for(let z=-16;z<=30;z+=6){cube(x+(x<0?.24:-.24),z,.075,.30,7.7,.2,trim);}}
+ for(let z of [-19.8,33.8]){block(8,z,47.2,.4,8.2,0,shell,'facilityWall');cube(8,z+(z<0?.23:-.23),47,.045,.13,2.8,light);cube(8,z+(z<0?.23:-.23),47,.045,.11,6.9,light);for(let x=-12;x<=28;x+=5){cube(x,z+(z<0?.24:-.24),.3,.075,7.7,.2,trim);}}
+ block(8,7,48,54,.4,8.2,[.36,.42,.51],'facilityCeiling');
+ for(let z=-16;z<=30;z+=6){cube(8,z,47,.32,.24,7.96,navy);for(let x of [-9,2,13,24])cube(x,z,7,.16,.06,7.89,[.78,.93,1]);}
+ for(let x of [-14.8,16.2,31]){paint(x,7,.13,52,cyan);}
+ // Projected, upright labels are rendered by the client, not baked into the mesh.
+ st.signs82=[{text:'SPAWN / スポーン',x:0,y:2.5,z:-14.2},{text:'01  WEAPON LAB',x:0,y:3.2,z:-8.2},{text:'02  MOVEMENT ARENA',x:0,y:3.8,z:2},{text:'03  FIRING RANGE',x:24,y:3.2,z:-6},{text:'1',x:19,y:1.8,z:-5},{text:'2',x:22.3,y:1.8,z:-5},{text:'3',x:25.7,y:1.8,z:-5},{text:'4',x:29,y:1.8,z:-5}];
  // Low-profile boundary fixtures are outside normal movement lanes; no new solid objects.
  for(let x of [-15.5,31.5])for(let z of [-19.3,33.3]){cube(x,z,.32,.32,.10,.025,navy);cube(x,z,.23,.23,.06,.125,cyan);}
 
@@ -1551,6 +1564,7 @@ const dummyPoints74=[[0,-12],[0,9],[-7,2],[7,2],[-14,-8],[14,1],[-4,17],[4,-17],
 // Ground-level spawn positions, deterministic and distributed; never inside props or water.
 for(const q of Object.values(stages)){let old=q.spawns[0],candidates=[];for(let x=q.bounds[0]+2;x<q.bounds[1]-1;x+=2)for(let z=q.bounds[2]+2;z<q.bounds[3]-1;z+=2){if(q.id==='onsen'&&Math.abs(x)<6.2)continue;if(q.track29?.some(([a,b])=>x>a-.5&&x<b+.5))continue;if(q.water41&&(z>14.2||q.water41.canal.some(([a,b,c,d])=>x>a-.5&&x<b+.5&&z>c-.5&&z<d+.5)))continue;if(q.ramps.some(a=>Math.abs((x-a.ax)*(a.bz-a.az)/a.length-(z-a.az)*(a.bx-a.ax)/a.length)<a.width/2+.6&&Math.hypot(x-(a.ax+a.bx)/2,z-(a.az+a.bz)/2)<a.length/2+1))continue;if(q.walls.concat(q.platforms).some(b=>b[5]<1.5&&b[3]>.01&&Math.abs(x-b[0])<b[2]/2+.65&&Math.abs(z-b[1])<b[4]/2+.65))continue;candidates.push([x,z])}let out=[old];while(out.length<20&&candidates.length){let best=0,dist=-1;for(let i=0;i<candidates.length;i++){let d=Math.min(...out.map(v=>Math.hypot(v[0]-candidates[i][0],v[1]-candidates[i][1])));if(d>dist){best=i;dist=d}}out.push(candidates.splice(best,1)[0])}q.spawns=out;}
 // Onsen spawn coordinates use [x,z,y]; other stages retain their existing [x,z] format.
+stages.training.spawns=[[0,-17,0],...Array.from({length:19},(_,i)=>[-9+(i%10)*2,-18+(i>=10?2:0),0])];
 stages.onsen.spawns=[[-22,-22,0],[36,2,2],[-35,27,9],[14,-16,0],[-35,3,5.7],[21,27,4.5],[-35,-34,0],[17,-3,2],[-11,26,9],[36,-33,0],[-11,2,5.7],[6,34,4.5],[-36,-17,0],[20,11,2],[-22,34,9],[7,-34,0],[-23,11,5.7],[36,32,4.5],[-33,10,5.7],[6,11,2]];
 function setStage(id){const q=Object.hasOwn(stages,id)?stages[id]:classicStage;if(stage!==q){stage=q;walls.splice(0,walls.length,...q.walls);platforms.splice(0,platforms.length,...q.platforms);solids.splice(0,solids.length,...q.walls,...q.platforms);spawns.splice(0,spawns.length,...q.spawns)}return stage.id}
 function stageId(){return stage.id}function respawnPoint49(players,skip,index){if(stage.id==='onsen')return respawnOnsen80(players,skip,index);let enemies=players.filter(e=>e.id!==skip&&e.hp>0),best=spawns[index%spawns.length],score=-Infinity;for(let k=0;k<spawns.length;k++){let q=spawns[(index+k)%spawns.length];if(!insideStage(q[0],q[1],.6)||blocked(q[0],0,q[1]))continue;let v=enemies.length?Math.min(...enemies.map(e=>Math.hypot(e.x-q[0],e.z-q[1]))):Math.hypot(q[0]-(stage.bounds[0]+stage.bounds[1])/2,q[1]-(stage.bounds[2]+stage.bounds[3])/2);if(v>score){score=v;best=q}}return best}function respawnOnsen80(players,skip,index){
