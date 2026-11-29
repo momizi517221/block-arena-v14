@@ -300,3 +300,13 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-touch-c
 #arena #roomSheet69 header{justify-content:flex-start;gap:12px;flex-wrap:wrap}
 #arena #roomClose69{order:-1;min-width:80px}
 #arena #weaponPage48 #weaponClose31{display:none} /* global left-top back button remains available */
+
+/* V94: targeted safe spacing and four-column weapon selection. */
+#arena #start .title-panel:has(:is([data-scene="online"],[data-scene="code"]):not([hidden])){width:min(440px,calc(100% - 20px))!important;padding:clamp(20px,5vmin,36px)!important;box-sizing:border-box}
+#arena #virtualKeyboard .keyboardPanel{width:min(580px,calc(100% - 40px))!important;box-sizing:border-box}
+#arena #menu #resume{position:static!important;inset:auto!important;order:-1;min-width:80px;min-height:32px;width:auto;margin:0 0 4px!important;text-align:left;background:none;border:0;box-shadow:none;outline:none!important;flex-shrink:0}
+#arena #weaponCards31{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.5vmin,12px);width:100%;margin-inline:auto}
+#arena #touchsettings{right:max(24px,calc(env(safe-area-inset-right) + 10px))!important;top:max(24px,calc(env(safe-area-inset-top) + 10px))!important}
+#arena #trainingWeapon31{top:74px;right:max(24px,calc(env(safe-area-inset-right) + 10px))}
+#arena.mobile61 #trainingWeapon31{top:calc(max(12px,env(safe-area-inset-top)) + var(--hudWidth61)*.324 + 52px);right:auto}
+#arena #profileWeapon65Choices67{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.5vmin,12px)}
