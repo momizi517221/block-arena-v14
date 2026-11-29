@@ -76,10 +76,18 @@ function cleanTriangles77(){
  for(let i=V.length-18;i>=0;i-=18){const pts=[0,6,12].map(j=>[V[i+j],V[i+j+1],V[i+j+2]]);const a=pts[1].map((v,k)=>v-pts[0][k]),b=pts[2].map((v,k)=>v-pts[0][k]);if(Math.hypot(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])<1e-10){removed++;continue;}const key=pts.map(p=>p.map(v=>Math.round(v*100000)).join(',')).sort().join(';');if(seen.has(key)){removed++;continue;}seen.add(key);keep[i/18]=1;}
  const out=new Float32Array((keep.length-removed)*18);let j=0;for(let i=0;i<keep.length;i++)if(keep[i]){for(let k=0;k<18;k++)out[j++]=V[i*18+k];}st.mesh=out;st.trianglesRemoved77=removed;
 }
+function border78(){if(!render)return;let [a,b,c,d]=st.bounds,col=[.04,.72,1],w=.17;
+ const h=(x,z)=>{if(st.id==='onsen'){let left=x<-10;let y=z<=-15?0:z<-4?(z+15)*(left?5.7:2)/11:z<=12?(left?5.7:2):z<20?(left?5.7:2)+(z-12)*(left?3.3:2.5)/8:(left?9:4.5);if(Math.abs(x)<4)y-=3;return y+.035;}if(st.id==='port')return (z>=15||st.water41.canal.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d)?-.08:0)+.035;if(st.id==='skypark'&&st.track29.some(([a,b])=>x>a&&x<b))return -.765;return .035;};
+ function line(x,z,X,Z){let cuts=[0,1],alongX=X!==x,breaks=st.id==='onsen'?(alongX?[-10,-4,4]:[-15,-4,12,20]):st.id==='port'?(alongX?[-13,-8]:[-25,-20,15]):alongX?[-29.4,-25.4,-18.4,-14.4]:[];
+ for(let v of breaks){let t=alongX?(v-x)/(X-x):(v-z)/(Z-z);if(t>0&&t<1)cuts.push(t);}cuts.sort((a,b)=>a-b);
+ for(let i=0;i<cuts.length-1;i++){let t=cuts[i],u=cuts[i+1],px=x+(X-x)*t,pz=z+(Z-z)*t,qx=x+(X-x)*u,qz=z+(Z-z)*u,yy=h(px+(qx-px)*.00001,pz+(qz-pz)*.00001),YY=h(qx+(px-qx)*.00001,qz+(pz-qz)*.00001),dx=X===x?(x===a?-w:w):0,dz=Z===z?(z===c?-w:w):0;quad([px,yy,pz],[qx,YY,qz],[qx+dx,YY,qz+dz],[px+dx,yy,pz+dz],col);}}
+
+ line(a,c,b,c);line(b,c,b,d);line(b,d,a,d);line(a,d,a,c);
+ }
 function finish(){
  const additions=(editor?.patch??mapEdits77[st.id]??{}).additions??[];
  for(const a of additions){rawCube77(a.x,a.z,a.w,a.d,a.h,a.b,a.col);if(a.solid)st.walls.push([a.x,a.z,a.w,a.b+a.h,a.d,a.b,a.col,'cover']);}
- if(render){cleanPort12();cleanTriangles77();}
+ if(render){border78();cleanPort12();cleanTriangles77();}
  if(editor)st.editorObjects77=primitiveList;
  primitiveIndex=0;primitiveList=[];portFaces=[];seenCubes.clear();return st}
 function target(x,z){block(x,z,.12,.12,1.05,0,C.dark);block(x,z,.8,.18,.85,1.05,C.white);for(let j=0;j<3;j++){let r=.32-j*.1;for(let i=0;i<24;i++){let a=i*Math.PI/12,b=(i+1)*Math.PI/12;tri([x,1.48,z-.1-j*.002],[x+r*Math.cos(a),1.48+r*Math.sin(a),z-.1-j*.002],[x+r*Math.cos(b),1.48+r*Math.sin(b),z-.1-j*.002],j%2?C.white:C.red)}}}
@@ -713,7 +721,7 @@ function yard(){
  function hullBand51(y0,y1,scale0,scale1,col){for(let i=0;i<hullStations51.length-1;i++){let [a,w]=hullStations51[i],[b,v]=hullStations51[i+1];for(let e of [-1,1])quad([a,y0,27+e*w*scale0],[b,y0,27+e*v*scale0],[b,y1,27+e*v*scale1],[a,y1,27+e*w*scale1],col);}for(let [x,w] of [hullStations51[0],hullStations51.at(-1)])quad([x,y0,27-w*scale0],[x,y0,27+w*scale0],[x,y1,27+w*scale1],[x,y1,27-w*scale1],col);}
  hullBand51(-2.4,-.28,.72,.94,hullRed51);hullBand51(-.28,.12,.94,.98,hullBlue51);hullBand51(.12,.6,.98,1,hullWhite51);
  // Top of the hull is the actual first deck. Small collision slices approximate the tapered outline conservatively.
- for(let i=0;i<hullStations51.length-1;i++){let [a,w]=hullStations51[i],[b,v]=hullStations51[i+1];quad([a,.6,27-w],[b,.6,27-v],[b,.6,27+v],[a,.6,27+w],[.74,.71,.64]);let n=Math.ceil((b-a)/.35);for(let j=0;j<n;j++){let l=a+(b-a)*j/n,r=a+(b-a)*(j+1)/n,half=Math.min(hullWidth51(l),hullWidth51(r));st.walls.push([(l+r)/2,27,r-l,.6,2*half,-2.4,hullWhite51,'hull51']);}}
+ for(let i=0;i<hullStations51.length-1;i++){let [a,w]=hullStations51[i],[b,v]=hullStations51[i+1];quad([a,.6,27-w],[b,.6,27-v],[b,.6,27+v],[a,.6,27+w],[.72,.61,.46]);let n=Math.ceil((b-a)/.35);for(let j=0;j<n;j++){let l=a+(b-a)*j/n,r=a+(b-a)*(j+1)/n,half=Math.min(hullWidth51(l),hullWidth51(r));st.walls.push([(l+r)/2,27,r-l,.6,2*half,-2.4,hullWhite51,'hull51']);}}
  // White ship bulwarks and navy caps at the ends and sides; gangways stay open.
  function marineEdge51(a,b,y,height=.88){
    const [x,z]=a,[X,Z]=b,L=Math.hypot(X-x,Z-z);if(L<.01)return;const nx=-(Z-z)/L*.095,nz=(X-x)/L*.095,n=(Math.abs(X-x)<1e-6||Math.abs(Z-z)<1e-6)?1:Math.ceil(L/.30),dx=(X-x)/n,dz=(Z-z)/n;
@@ -735,9 +743,9 @@ function yard(){
  const shipHoles2=[[-25,-13,21.2,24.8],[13,25,21.2,24.8]],shipHoles3=[[-25,-13,28.2,31.8],[13,25,28.2,31.8]];
  const deckShapes52=[{y:4,half:6.65,ends:[[-31.8,2.6],[-30.5,4.4],[-28,6.0],[-26,6.65],[26,6.65],[28,5.9],[30,4.5],[32.5,.45]],holes:shipHoles2},{y:7.4,half:6.3,ends:[[-29.7,2.0],[-28.2,4.2],[-26,6.3],[26,6.3],[28,4.45],[30.4,.4]],holes:shipHoles3}];
  function upperDeck52(q){let {y,half,ends,holes}=q;
-   cutDeck(-26,26,27-half,27+half,y,holes,[.74,.71,.64]);
+   cutDeck(-26,26,27-half,27+half,y,holes,[.72,.61,.46]);
    for(let i=0;i<ends.length-1;i++){let [a,w]=ends[i],[b,v]=ends[i+1];
-     if(a!==-26||b!==26){quad([a,y,27-w],[b,y,27-v],[b,y,27+v],[a,y,27+w],[.74,.71,.64]);quad([a,y-.24,27+w],[b,y-.24,27+v],[b,y-.24,27-v],[a,y-.24,27-w],hullWhite51);let n=Math.ceil((b-a)/.20);for(let j=0;j<n;j++){let l=a+(b-a)*j/n,r=a+(b-a)*(j+1)/n,h=Math.min(hullWidth51(l,ends),hullWidth51(r,ends));st.walls.push([(l+r)/2,27,r-l,y,2*h,y-.24,hullWhite51,'taperDeck52']);}}
+     if(a!==-26||b!==26){quad([a,y,27-w],[b,y,27-v],[b,y,27+v],[a,y,27+w],[.72,.61,.46]);quad([a,y-.24,27+w],[b,y-.24,27+v],[b,y-.24,27-v],[a,y-.24,27-w],hullWhite51);let n=Math.ceil((b-a)/.20);for(let j=0;j<n;j++){let l=a+(b-a)*j/n,r=a+(b-a)*(j+1)/n,h=Math.min(hullWidth51(l,ends),hullWidth51(r,ends));st.walls.push([(l+r)/2,27,r-l,y,2*h,y-.24,hullWhite51,'taperDeck52']);}}
      for(let e of [-1,1]){let z=27+e*w,Z=27+e*v;quad([a,y-.24,z],[b,y-.24,Z],[b,y,Z],[a,y,z],hullWhite51);beam66([a,y-.19,z],[b,y-.19,Z],.055,hullBlue51);marineEdge51([a,z],[b,Z],y,.88);}
    }
    for(let [x,w] of [ends[0],ends.at(-1)]){quad([x,y-.24,27-w],[x,y-.24,27+w],[x,y,27+w],[x,y,27-w],hullWhite51);marineEdge51([x,27-w],[x,27+w],y,.88);}
@@ -753,8 +761,8 @@ function yard(){
    const a=-11.5,b=11.5,c=23.0,d=31.0;
    for(let z of [c,d])facade43('z',z,a,b,y,h,[[-7.1,-4.6],[4.6,7.1]],ship);
    for(let x of [a,b])facade43('x',x,c,d,y,h,[[25.5,28.5]],ship);
-   for(let z of [c-.14,d+.14])cube(0,z,b-a,.045,.14,y+.85,navy);
-   for(let x of [a-.14,b+.14])cube(x,27,.045,d-c,.14,y+.85,navy);
+   for(let z of [c-.14,d+.14])for(let [l,r] of [[a,-7.22],[-4.48,4.48],[7.22,b]])cube((l+r)/2,z,r-l,.045,.14,y+.85,navy);
+   for(let x of [a-.14,b+.14])for(let [l,r] of [[c,25.38],[28.62,d]])cube(x,(l+r)/2,.045,r-l,.14,y+.85,navy);
    zone(y<1?'客船ラウンジ':'客船レストラン',0,27,23,8,y+1.6);
  }
  // Faceted forward wheelhouse with dark wraparound windows, on the actual upper deck.
@@ -1059,15 +1067,22 @@ function yard(){
      }
    }
  }
+ function roofPatch78(P,Q,R,S,col){
+   const pts=[P,Q,R,S], xs=pts.map(p=>p[0]),zs=pts.map(p=>p[2]),ys=pts.map(p=>p[1]);
+   if(Math.max(...xs)-Math.min(...xs)<.001||Math.max(...zs)-Math.min(...zs)<.001)return;
+   (st.roofPatches78??=[]).push({pts,a:Math.min(...xs),b:Math.max(...xs),c:Math.min(...zs),d:Math.max(...zs),lo:Math.min(...ys),hi:Math.max(...ys)});
+   const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),n=Math.max(1,Math.ceil(Math.max(Math.hypot(S[0]-P[0],S[2]-P[2]),Math.hypot(R[0]-Q[0],R[2]-Q[2]))/.42));
+   for(let i=0;i<n;i++){let q=[lerp(P,S,i/n),lerp(Q,R,i/n),lerp(P,S,(i+1)/n),lerp(Q,R,(i+1)/n)],xx=q.map(v=>v[0]),zz=q.map(v=>v[2]),yy=q.map(v=>v[1]),a=Math.min(...xx),b=Math.max(...xx),c=Math.min(...zz),d=Math.max(...zz);if(b-a>.002&&d-c>.002)st.walls.push([(a+b)/2,(c+d)/2,b-a,Math.max(...yy)+.012,d-c,Math.min(...yy)-.10,col,'roof78']);}
+ }
  function roof59(a,b,c,d,y,rise,over=.86){
    const A=a-over,B=b+over,C=c-over,D=d+over,m=(C+D)/2,hip=Math.min(1.8,(b-a)*.19),N=10;
    const height=t=>y-.12+rise*(.48*t+.52*t*t);
    const rect=t=>[A+hip*Math.min(t/.56,1),B-hip*Math.min(t/.56,1),C+(m-C)*t,D+(m-D)*t,height(t)];
    // Low hipped skirt and tall gable: irimoya-inspired silhouette with a subtly upturned eave.
    for(let i=0;i<N;i++){let t=i/N,u=(i+1)/N,[l,r,f,k,h]=rect(t),[L,R,F,K,H]=rect(u);
-     for(let side of [0,1]){let z=side?k:f,Z=side?K:F;let P=[l,h,z],Q=[r,h,z],Rr=[R,H,Z],S=[L,H,Z];quad(P,Q,Rr,S,roofTile);tileStrip59(P,Q,Rr,S,Math.max(4,Math.round((r-l)/.55)),1);}
+     for(let side of [0,1]){let z=side?k:f,Z=side?K:F;let P=[l,h,z],Q=[r,h,z],Rr=[R,H,Z],S=[L,H,Z];quad(P,Q,Rr,S,roofTile);roofPatch78(P,Q,Rr,S,roofTile);}
      for(let e of [-1,1]){let x=e<0?l:r,X=e<0?L:R;let P=[x,h,f],Q=[x,h,k],Rr=[X,H,K],S=[X,H,F];
-       if(t<.56){quad(P,Q,Rr,S,roofTile);tileStrip59(P,Q,Rr,S,Math.max(3,Math.round((k-f)/.55)),1);}else{quad(P,Q,Rr,S,plaster);beam66(P,Q,.055,frame);}
+       if(t<.56){quad(P,Q,Rr,S,roofTile);roofPatch78(P,Q,Rr,S,roofTile);}else{quad(P,Q,Rr,S,plaster);}
      }
    }
    // Close the eave underside and show real rafters, ridge stack and decorative end caps.
@@ -1076,12 +1091,19 @@ function yard(){
    let [l,r,,,,]=rect(1);let Y=height(1);for(let j=0;j<3;j++)cube((l+r)/2,m,r-l+.20-j*.08,.32-j*.065,.105,Y+j*.09,roofEdge);
    for(let x of [l-.08,r+.08]){cube(x,m,.20,.46,.35,Y-.02,roofTile);cube(x,m,.26,.28,.11,Y+.31,roofEdge);}
    // Roof collision approximates the tiled shell only; preserve the room below.
-   for(let i=0;i<40;i++){let lz=C+(D-C)*i/40,rz=C+(D-C)*(i+1)/40,z=(lz+rz)/2,t=1-Math.abs(z-m)/((D-C)/2),[l,r,,,h]=rect(t);st.walls.push([(l+r)/2,z,r-l,h+.10,rz-lz,h-.18,roofTile,'onsenRoof59']);}
+   // Walkable sloping roof patches above replace the old rectangular strips.
  }
- function eaves59(a,b,c,d,y,over=.72){if(!render)return;const A=a-over,B=b+over,C=c-over,D=d+over,inner=y+.12,outer=y-.30;
+ function eaves59(a,b,c,d,y,over=.72){const A=a-over,B=b+over,C=c-over,D=d+over,inner=y+.12,outer=y-.30;
    // Separate tiled hisashi at each storey, with brackets rooted on the facade.
    const edges=[[[A,outer,C],[B,outer,C],[b,inner,c],[a,inner,c]],[[B,outer,D],[A,outer,D],[a,inner,d],[b,inner,d]],[[A,outer,D],[A,outer,C],[a,inner,c],[a,inner,d]],[[B,outer,C],[B,outer,D],[b,inner,d],[b,inner,c]]];
-   for(let [P,Q,R,S] of edges){quad(P,Q,R,S,roofTile);tileStrip59(P,Q,R,S,Math.ceil(Math.hypot(Q[0]-P[0],Q[2]-P[2])/.55),1);beam66(P,Q,.085,roofEdge);}
+   for(let [P,Q,R,S] of edges){
+     // At the connecting corridor, leave the opening clear at floor height.
+     if(Math.abs(y-12.23)<.02&&Math.abs(P[2]-Q[2])<1e-7&&((Math.abs(S[2]-9)<.01&&P[2]>9)||(Math.abs(S[2]-21)<.01&&P[2]<21))&&a<-24.8&&b>-21.2){
+       const lerp=(u,v,t)=>u.map((k,i)=>k+(v[i]-k)*t),at=(u,v,x)=>lerp(u,v,(x-u[0])/(v[0]-u[0]));
+       for(let [l,r] of [[A,-24.85],[-21.15,B]]){let x0=P[0]<Q[0]?l:r,x1=P[0]<Q[0]?r:l;
+         let pp=at(P,Q,x0),qq=at(P,Q,x1),ss=at(S,R,clamp(x0,a,b)),rr=at(S,R,clamp(x1,a,b));quad(pp,qq,rr,ss,roofTile);roofPatch78(pp,qq,rr,ss,roofTile);}
+     }else{quad(P,Q,R,S,roofTile);roofPatch78(P,Q,R,S,roofTile);}
+   }
    for(let x=a+.45;x<b-.2;x+=1.1)for(let z of [c,d]){cube(x,z+(z===c?-.26:.26),.14,.59,.14,y-.34,frame);cube(x,z,.16,.20,.25,y-.47,frame);}
    for(let z=c+.45;z<d-.2;z+=1.1)for(let x of [a,b])cube(x+(x===a?-.26:.26),z,.59,.14,.14,y-.34,frame);
  }
@@ -1112,7 +1134,7 @@ function yard(){
  }
  for(let sign of [-1,1]){
    let P=[-23+sign*1.96,linkY+2.60,9],Q=[-23+sign*1.96,linkY+2.60,21],R=[-23,linkY+3.23,21],S=[-23,linkY+3.23,9];
-   quad(P,Q,R,S,roofTile);tileStrip59(P,Q,R,S,23,3);beam66(P,Q,.075,roofEdge);
+   quad(P,Q,R,S,roofTile);roofPatch78(P,Q,R,S,roofTile);
  }
  cube(-23,15,.24,12,.14,linkY+3.23,roofEdge);
  block(-23,15,3.30,12,.12,linkY+2.58,frame,'ryokanLinkCeiling66');
@@ -1134,7 +1156,7 @@ function yard(){
  for(let z of [24.75,29.25]){block(24,z,.32,.32,3.02,4.5,red,'shrinePost70');cube(24,z,.46,.46,.14,4.5,stone);cube(24,z,.42,.42,.14,7.38,shrineGold70);}
  block(24,27,.32,4.85,.25,7.4,red,'shrineBeam70');
  // Separate shallow canopy, joins the existing wall below the roof.
- for(let e of [-1,1]){let P=[23.35,7.60,27+e*2.75],Q=[26.05,7.60,27+e*2.75],R=[26.05,8.42,27],S=[23.35,8.42,27];quad(P,Q,R,S,roofTile);tileStrip59(P,Q,R,S,6,2);beam66(P,Q,.07,roofEdge);}
+ for(let e of [-1,1]){let P=[23.35,7.60,27+e*2.75],Q=[26.05,7.60,27+e*2.75],R=[26.05,8.42,27],S=[23.35,8.42,27];quad(P,Q,R,S,roofTile);roofPatch78(P,Q,R,S,roofTile);}
  cube(24.7,27,2.85,.24,.13,8.42,roofEdge);
  // Shimenawa and plaque above the entry, clear of player headroom.
  beam66([24,7.22,25.2],[24,7.03,27],.075,[.66,.52,.31]);beam66([24,7.03,27],[24,7.22,28.8],.075,[.66,.52,.31]);
@@ -1185,9 +1207,9 @@ function yard(){
  const additions73=[];
  function put73(name,x,z,w,d,y,h,fn){let n=outdoor60.length;place60(name,x,z,w,d,y,h,fn);if(outdoor60.length>n){additions73.push({name,x,z,y,w,d});zone(name,x,z,w,d,y+1.1);return true;}return false;}
  function gable73(a,b,c,d,y,rise,col,kind='roof73'){
-   const m=(c+d)/2;for(let e of [c,d]){quad([a,y,e],[b,y,e],[b,y+rise,m],[a,y+rise,m],col);beam66([a,y,e],[b,y,e],.07,frame);}
+   const m=(c+d)/2;for(let e of [c,d]){let P=[a,y,e],Q=[b,y,e],R=[b,y+rise,m],S=[a,y+rise,m];quad(P,Q,R,S,col);roofPatch78(P,Q,R,S,col);}
    for(let x of [a,b])tri([x,y,c],[x,y+rise,m],[x,y,d],col);
-   for(let i=0;i<12;i++){let z0=c+(d-c)*i/12,z1=c+(d-c)*(i+1)/12,top=y+rise*(1-Math.abs((z0+z1)/2-m)/((d-c)/2));st.walls.push([(a+b)/2,(z0+z1)/2,b-a,top+.08,z1-z0,top-.10,col,kind]);}
+   // roofPatch78 supplies collision and walkable surfaces.
    cube((a+b)/2,m,b-a,.13,.12,y+rise,frame);
  }
  function thatch73(a,b,c,d,y,rise){let m=(c+d)/2;gable73(a,b,c,d,y,rise,[.38,.32,.20],'thatch73');if(render)for(let j=1;j<5;j++){let f=j/5;for(let e of [c,d]){let z=e+(m-e)*f;beam66([a,y+rise*f+.028,z],[b,y+rise*f+.028,z],.035,[.30,.26,.17]);}}}
@@ -1561,7 +1583,12 @@ function stageId(){return stage.id}function respawnPoint49(players,skip,index){i
 }function protected55(p,now){return (p.invulnerableUntil||0)>now+1e-8}function withStage(id,fn){const old=stage.id;setStage(id);try{return fn()}finally{setStage(old)}}
 function insideStage(x,z,margin=.6){const [a,b,c,d]=stage.bounds;return x>a+margin&&x<b-margin&&z>c+margin&&z<d-margin}
 function roofAt75(x,z,r=0,y=Infinity){let h=null;for(let q of stage.roofs75||[]){if(Math.abs(x-q.x)<=q.w/2+r&&Math.abs(z-q.z)<=q.d/2+r&&y>=q.y-.16){let v=q.y+q.r*(1-clamp(Math.abs(z-q.z)/(q.d/2),0,1));if(h===null||v>h)h=v}}return h}
-function rampAt(x,z,r=0,y=Infinity){if(stage.id==='onsen'&&Number.isFinite(y)&&y>=12.28&&Math.abs(x+23)<=1.65+r&&z>=9-r&&z<=21+r)return null;let roof=roofAt75(x,z,r,y);if(roof!==null&&y>=roof-.12)return roof;for(let a of stage.ramps){let dx=(a.bx-a.ax)/a.length,dz=(a.bz-a.az)/a.length,u=(x-a.ax)*dx+(z-a.az)*dz,v=(x-a.ax)*-dz+(z-a.az)*dx;if(u>=-r&&u<=a.length+r&&Math.abs(v)<=a.width/2+r)return (a.base||0)+(a.rise??4)*(a.arch?Math.sin(Math.PI*clamp(u/a.length,0,1)):(u>=a.length-.24?1:clamp(u/a.length,0,1)))}return null}
+const roofGrid78=new WeakMap();
+function roofAt78(x,z,r=0,y=Infinity){if(!stage.roofPatches78)return null;let grid=roofGrid78.get(stage);if(!grid){grid=new Map();for(let q of stage.roofPatches78)for(let i=Math.floor((q.a-.5)/4);i<=Math.floor((q.b+.5)/4);i++)for(let j=Math.floor((q.c-.5)/4);j<=Math.floor((q.d+.5)/4);j++){let k=i*1024+j;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(q);}roofGrid78.set(stage,grid);}let best=null;for(let q of grid.get(Math.floor(x/4)*1024+Math.floor(z/4))||[]){if(x<q.a-r||x>q.b+r||z<q.c-r||z>q.d+r||y<q.lo-.18)continue;
+ for(let [a,b,c] of [[q.pts[0],q.pts[1],q.pts[2]],[q.pts[0],q.pts[2],q.pts[3]]]){let ux=b[0]-a[0],uz=b[2]-a[2],vx=c[0]-a[0],vz=c[2]-a[2],det=ux*vz-uz*vx;if(Math.abs(det)<1e-8)continue;let U=((x-a[0])*vz-(z-a[2])*vx)/det,V=(ux*(z-a[2])-uz*(x-a[0]))/det;
+ if(U<-.0001||V<-.0001||U+V>1.0001)continue;let h=a[1]+U*(b[1]-a[1])+V*(c[1]-a[1])+.012;if(h<=y+.15&&(best===null||h>best))best=h;}
+ }return best;}
+function rampAt(x,z,r=0,y=Infinity){let surface=roofAt78(x,z,r,y);if(surface!==null)return surface;if(stage.id==='onsen'&&Number.isFinite(y)&&y>=12.28&&Math.abs(x+23)<=1.65+r&&z>=9-r&&z<=21+r)return null;let roof=roofAt75(x,z,r,y);if(roof!==null&&y>=roof-.12)return roof;for(let a of stage.ramps){let dx=(a.bx-a.ax)/a.length,dz=(a.bz-a.az)/a.length,u=(x-a.ax)*dx+(z-a.az)*dz,v=(x-a.ax)*-dz+(z-a.az)*dx;if(u>=-r&&u<=a.length+r&&Math.abs(v)<=a.width/2+r)return (a.base||0)+(a.rise??4)*(a.arch?Math.sin(Math.PI*clamp(u/a.length,0,1)):(u>=a.length-.24?1:clamp(u/a.length,0,1)))}return null}
 const rampLandingTolerance52=.055, groundTolerance52=.012;
 function stepY(x,y,z,nx,nz,r,grounded){if(stage.id==='classic')return y;let a=rampAt(x,z,r,y),b=rampAt(nx,nz,r,y);if(b===null)return y;if(grounded&&((a!==null&&Math.abs(y-a)<.09)||Math.abs(y-b)<.09)){
  // Crossing between distinct slopes must not teleport a grounded player down a cliff.
@@ -1582,15 +1609,16 @@ function interpolationTime52(previous,target,dt){if(previous===null||target-prev
 const cellSize53=4, grids53=new WeakMap();
 function nearby53(x,z,r=0){let grid=grids53.get(stage);if(!grid){grid=new Map();for(let b of stage.walls.concat(stage.platforms)){for(let ix=Math.floor((b[0]-b[2]/2)/cellSize53);ix<=Math.floor((b[0]+b[2]/2)/cellSize53);ix++)for(let iz=Math.floor((b[1]-b[4]/2)/cellSize53);iz<=Math.floor((b[1]+b[4]/2)/cellSize53);iz++){let key=ix*1024+iz,arr=grid.get(key);if(!arr)grid.set(key,arr=[]);arr.push(b)}}grids53.set(stage,grid)}let a=Math.floor((x-r)/cellSize53),b=Math.floor((x+r)/cellSize53),c=Math.floor((z-r)/cellSize53),d=Math.floor((z+r)/cellSize53);if(a===b&&c===d)return grid.get(a*1024+c)||[];let out=[];for(let ix=a;ix<=b;ix++)for(let iz=c;iz<=d;iz++){let arr=grid.get(ix*1024+iz);if(arr)for(let q of arr)if(!out.includes(q))out.push(q)}return out}
 function overlap(x,z,b,r=0){return Math.abs(x-b[0])<b[2]/2+r&&Math.abs(z-b[1])<b[4]/2+r}
-function blocked(x,y,z,r=.32*config.size){if((stage.moving11||[]).some(b=>y<b[3]-.001&&y+2.48*config.size>(b[5]||0)+.001&&overlap(x,z,b,r)))return true;if(stage.id==='classic')return nearby53(x,z,r).some(b=>y<b[3]-.001&&overlap(x,z,b,r));if(!insideStage(x,z,r))return true;let ramp=rampAt(x,z,r,y);return nearby53(x,z,r).some(b=>{if(b[7]==='step'&&ramp!==null&&y>=ramp-.001)return false;if(b[7]==='roof75'){let h=roofAt75(x,z,r,y);if(h!==null&&y>=h-.012)return false;}return y<b[3]-.001&&y+2.48*config.size>(b[5]||0)+.001&&overlap(x,z,b,r)})}
-function groundAt(x,z,y,r=.32*config.size){let h=stage.minGround12??0;for(let b of nearby53(x,z,r+1e-5))if(b[7]!=='step'&&b[7]!=='roof75'&&b[3]<=y+.002&&overlap(x,z,b,r+(stage.id!=='classic'?1e-5:0)))h=Math.max(h,b[3]);let ramp=rampAt(x,z,r,y);if(ramp!==null&&ramp<=y+.002)h=Math.max(h,ramp);return h}
+function blocked(x,y,z,r=.32*config.size){if((stage.moving11||[]).some(b=>y<b[3]-.001&&y+2.48*config.size>(b[5]||0)+.001&&overlap(x,z,b,r)))return true;if(stage.id==='classic')return nearby53(x,z,r).some(b=>y<b[3]-.001&&overlap(x,z,b,r));if(!insideStage(x,z,r))return true;let ramp=rampAt(x,z,r,y);return nearby53(x,z,r).some(b=>{if(b[7]==='step'&&ramp!==null&&y>=ramp-.001)return false;if(b[7]==='roof78'){let h=roofAt78(x,z,r,y);if(h!==null&&y>=h-.018&&b[5]<h+.90&&b[3]>h-.35)return false;}if(b[7]==='roof75'){let h=roofAt75(x,z,r,y);if(h!==null&&y>=h-.012)return false;}return y<b[3]-.001&&y+2.48*config.size>(b[5]||0)+.001&&overlap(x,z,b,r)})}
+function groundAt(x,z,y,r=.32*config.size){let h=stage.minGround12??0;for(let b of nearby53(x,z,r+1e-5))if(b[7]!=='step'&&b[7]!=='roof75'&&b[7]!=='roof78'&&b[3]<=y+.002&&overlap(x,z,b,r+(stage.id!=='classic'?1e-5:0)))h=Math.max(h,b[3]);let ramp=rampAt(x,z,r,y);if(ramp!==null&&ramp<=y+.002)h=Math.max(h,ramp);return h}
 function camBlocked(x,y,z,r=.13){return y<(stage.id==='onsen'?stage.minGround12:0)+r||nearby53(x,z,r).some(b=>y<b[3]+r&&y>(b[5]||0)-r&&overlap(x,z,b,r))}
 function raybox(o,d,min,max){let lo=0,hi=Infinity;for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-8){if(o[i]<min[i]||o[i]>max[i])return Infinity;continue}let a=(min[i]-o[i])/d[i],b=(max[i]-o[i])/d[i];lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));if(lo>hi)return Infinity}return lo}
 const rayTrees75=new WeakMap();
 function rayTree75(bs){if(!bs.length)return null;let min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(let b of bs){let lo=[b[0]-b[2]/2,b[5]||0,b[1]-b[4]/2],hi=[b[0]+b[2]/2,b[3],b[1]+b[4]/2];for(let i=0;i<3;i++){min[i]=Math.min(min[i],lo[i]);max[i]=Math.max(max[i],hi[i])}}if(bs.length<=8)return {min,max,bs};let a=max[0]-min[0]>=max[2]-min[2]?0:1;bs.sort((p,q)=>p[a]-q[a]);let n=bs.length>>1;return {min,max,l:rayTree75(bs.slice(0,n)),r:rayTree75(bs.slice(n))}}
 function rayBounds75(o,d,min,max,pad,limit){let lo=0,hi=limit;for(let i=0;i<3;i++){let a=min[i]-pad,b=max[i]+pad;if(Math.abs(d[i])<1e-8){if(o[i]<a||o[i]>b)return Infinity;continue}let m=(a-o[i])/d[i],n=(b-o[i])/d[i];lo=Math.max(lo,Math.min(m,n));hi=Math.min(hi,Math.max(m,n));if(lo>hi)return Infinity}return lo}
 function wallRay(o,d,pad=0){let root=rayTrees75.get(stage);if(!root){root=rayTree75(stage.walls.concat(stage.platforms));rayTrees75.set(stage,root)}let t=Infinity;function walk(n){if(!n||t===0||rayBounds75(o,d,n.min,n.max,pad,t)===Infinity)return;if(n.bs){for(let b of n.bs){let k=rayBounds75(o,d,[b[0]-b[2]/2,b[5]||0,b[1]-b[4]/2],[b[0]+b[2]/2,b[3],b[1]+b[4]/2],pad,t);if(k<t)t=k}}else{walk(n.l);walk(n.r)}}walk(root);return t}
-function makePlayer(id=0,name='Player',type=0,spawn=0){let [x,z,y=0]=spawns[spawn%spawns.length];return abilityInit({id,name,type,x,y,z,waterSwimming44:false,waterTime44:0,waterReturn44:0,riverSafe56:null,waterSafe44:null,vy:0,yaw:0,pitch:-.1,bodyYaw:0,targetBody:0,gunPitch:0,hp:balance.maxHP,ammo:weapons.assault.magazine,weapon:'assault',ads:false,healProgress:0,autoHealProgress:0,reloadProgress:0,regen:0,jumps:0,reloadHeld:false,kills:0,phase:0,moving:false,grounded:true,firing:false,prevJump:false,deadUntil:0,invulnerableUntil:0,nextShot:0,traitCharge:0,traitShotCharge:0,traitHeld:false,traitRelease:false,traitCombo:0,traitTarget:null,cockRemaining:0,shotLatch:false,jumpLatch53:false,lastInput:0,ack:0,fps:false})}
+function faceCenter78(p){let [a,b,c,d]=stage.bounds,dx=(a+b)/2-p.x,dz=(c+d)/2-p.z;let yaw=Math.hypot(dx,dz)>.001?Math.atan2(dx,dz):0;Object.assign(p,{yaw,bodyYaw:yaw,targetBody:yaw,pitch:-.1});return p;}
+function makePlayer(id=0,name='Player',type=0,spawn=0){let [x,z,y=0]=spawns[spawn%spawns.length];return faceCenter78(abilityInit({id,name,type,x,y,z,waterSwimming44:false,waterTime44:0,waterReturn44:0,riverSafe56:null,waterSafe44:null,vy:0,yaw:0,pitch:-.1,bodyYaw:0,targetBody:0,gunPitch:0,hp:balance.maxHP,ammo:weapons.assault.magazine,weapon:'assault',ads:false,healProgress:0,autoHealProgress:0,reloadProgress:0,regen:0,jumps:0,reloadHeld:false,kills:0,phase:0,moving:false,grounded:true,firing:false,prevJump:false,deadUntil:0,invulnerableUntil:0,nextShot:0,traitCharge:0,traitShotCharge:0,traitHeld:false,traitRelease:false,traitCombo:0,traitTarget:null,cockRemaining:0,shotLatch:false,jumpLatch53:false,lastInput:0,ack:0,fps:false}))}
 function climbRiver16(p,i,dt,c){if(stage.id!=='onsen'||!stage.ladders16)return false;let vx=i.x*Math.cos(i.yaw)+i.z*Math.sin(i.yaw);for(let a of stage.ladders16){if(vx*a.e<.18||Math.abs(p.z-a.z)>.60||p.x*a.e<5.85||p.x*a.e>6.86||p.y>=a.top+.01||p.y<-.90)continue;let r=.32*c.size,xx=a.e*6.40;let yy=Math.min(a.top,p.y+3.6*dt);if(blocked(xx,yy,p.z,r))continue;p.x=xx;p.y=yy;p.vy=0;p.grounded=false;p.moving=true;p.phase=(p.phase+dt*5)%(Math.PI*2);p.targetBody=a.e*Math.PI/2;if(yy>=a.top-.001){let nx=a.e*7.60;if(!blocked(nx,a.top,p.z,r)){p.x=nx;p.y=a.top;p.grounded=true;}}return true;}return false;}
 function canal44(x,z){return !!stage.water41?.canal.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d);}
 function dry44(p,r){return p.z<14.8&&!canal44(p.x,p.z)&&p.grounded&&p.y>=-.001&&p.y<.08&&!blocked(p.x,0,p.z,r)&&Math.abs(groundAt(p.x,p.z,.01,r))<.02;}
@@ -1631,11 +1659,11 @@ function climbRiver72(p,i,dt,c){
  if(!stage.riverLadders72)return false;
  const r=.32*c.size,vx=i.x*Math.cos(i.yaw)+i.z*Math.sin(i.yaw);
  for(const a of stage.riverLadders72){
-   if(vx*a.e<.12||Math.abs(p.z-a.z)>.65||p.x*a.e<3.10||p.x*a.e>3.98||p.y>=a.top||p.y<a.base-.15)continue;
-   const xx=a.e*3.64,yy=Math.min(a.top,p.y+4.2*dt);
-   if(blocked(xx,yy,a.z,r))continue;
-   if(yy>=a.top-.0001){const nx=a.e*4.48;if(blocked(nx,a.top,a.z,r))continue;Object.assign(p,{x:nx,y:a.top,z:a.z,grounded:true,waterTime44:0,waterSwimming44:false,riverSafe56:[nx,a.z,a.top]});}
-   else Object.assign(p,{x:xx,y:yy,z:a.z,grounded:false,waterSwimming44:true});
+   if(vx*a.e<.12||Math.abs(p.z-a.z)>.65||p.x*a.e<3.10||p.x*a.e>=4.48-.001||p.y>a.top+.002||p.y<a.base-.15)continue;
+   const top=p.y>=a.top-.0001,approach=(v,t,rate)=>v+clamp(t-v,-rate*dt,rate*dt),xx=approach(p.x,a.e*(top?4.48:3.64),top?3.0:4.2),zz=approach(p.z,a.z,4.2),yy=Math.min(a.top,p.y+4.2*dt);
+   if(blocked(xx,yy,zz,r))continue;
+   if(top&&xx*a.e>=4.48-.001){Object.assign(p,{x:xx,y:a.top,z:zz,grounded:true,waterTime44:0,waterSwimming44:false,riverSafe56:[xx,zz,a.top]});}
+   else Object.assign(p,{x:xx,y:yy,z:zz,grounded:false,waterSwimming44:true});
    p.vy=0;p.prevJump=!!i.j;p.moving=true;p.firing=false;p.phase=(p.phase+dt*5)%(Math.PI*2);p.targetBody=a.e*Math.PI/2;return true;
  }
  return false;
@@ -1800,5 +1828,5 @@ function advice63(previous,p,targets,world,now,autoHeal=false,full=true){
 }
 function touchWeapon84(p){if(stage.id!=='training'||p.hp<=0)return null;const radius=.32*config.size,head=p.y+2.48*config.size;let hit=null;for(const r of stage.weaponRacks83){if(Math.abs(r.x-p.x)<=1.12+radius&&Math.abs(r.z-p.z)<=.45+radius&&p.y<=r.y+.28&&head>=r.y-.25){hit=r;break;}}if(hit&&p.weapon!==hit.id)equip(p,hit.id);return hit;}
 
-return{editorMap77,editorPatches77,trainingLayout89,trainingPatrol85,touchWeapon84,stageMeshData74,battleStages74,parkTargets74,parkDummyStep74,abilityEnergy72,abilityStatus72,activeAbility71,dashDisplay71,clearAbility71,weaponRange70,adsAllowed64,guideWalk64,advice63,lookFrame63,stableGuide62,guidePath62,lookDelta62,lookStep62,trainingCamera62,trainingBots59,trainingBotStep59,tactical58,grappleSlide56,protected55,networkClock54,networkSample54,networkPlayout54,qualityScale54,autoTarget53,nearby53,interpolationTime52,settleGround52,abilityTapWindow,createAbilityTap,stages,setStage,stageId,respawnPoint49,withStage,insideStage,rampAt,abilityConfig,skills48,ults48,abilityInit,abilityWorld,abilityEquip,abilityUse,abilityTick,abilityDeath,abilityMove,abilityAim,abilityVolley,abilityPublic,abilityLOS,abilityWallHit,resetTrait,weaponInput,shotInterval,finishShot,traitDescription,weapons,weaponIds,weaponFor,balance,equip,exportBalance,applyBalance,fireVolley,combat,damageFor,clamp,ad,walls,platforms,solids,config,spawns,overlap,blocked,groundAt,camBlocked,raybox,wallRay,makePlayer,movement,cameraFor,aimTarget,bob,aimBody,muzzlePos,fire,encodeSnapshot,decodeSnapshot};
+return{faceCenter78,editorMap77,editorPatches77,trainingLayout89,trainingPatrol85,touchWeapon84,stageMeshData74,battleStages74,parkTargets74,parkDummyStep74,abilityEnergy72,abilityStatus72,activeAbility71,dashDisplay71,clearAbility71,weaponRange70,adsAllowed64,guideWalk64,advice63,lookFrame63,stableGuide62,guidePath62,lookDelta62,lookStep62,trainingCamera62,trainingBots59,trainingBotStep59,tactical58,grappleSlide56,protected55,networkClock54,networkSample54,networkPlayout54,qualityScale54,autoTarget53,nearby53,interpolationTime52,settleGround52,abilityTapWindow,createAbilityTap,stages,setStage,stageId,respawnPoint49,withStage,insideStage,rampAt,abilityConfig,skills48,ults48,abilityInit,abilityWorld,abilityEquip,abilityUse,abilityTick,abilityDeath,abilityMove,abilityAim,abilityVolley,abilityPublic,abilityLOS,abilityWallHit,resetTrait,weaponInput,shotInterval,finishShot,traitDescription,weapons,weaponIds,weaponFor,balance,equip,exportBalance,applyBalance,fireVolley,combat,damageFor,clamp,ad,walls,platforms,solids,config,spawns,overlap,blocked,groundAt,camBlocked,raybox,wallRay,makePlayer,movement,cameraFor,aimTarget,bob,aimBody,muzzlePos,fire,encodeSnapshot,decodeSnapshot};
 });
