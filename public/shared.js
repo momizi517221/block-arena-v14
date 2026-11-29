@@ -17,27 +17,9 @@ const spawns=[[0,0],[-11,-4],[11,-4],[-12,11],[12,11],[0,12],[-3,27],[4,27],[12,
 const classicStage={id:'classic',name:'CLASSIC ARENA',walls:walls.slice(),platforms:platforms.slice(),spawns:spawns.slice(),targets:[[-3,9,0],[3,15,0],[0,22,0],[-10,15,0],[11,18,0]],bounds:[-16,16,-10,34],ramps:[]};
 // V74: approved StageLab Rev4 geometry. The identical generator is used on server and client.
 const defaultTraining89=[[-7,7,2.8,3,4,"none"],[7,10,3,4,4,"none"],[-6,20,3,4,4,"none"],[8,25,3,4,5,"none"],[0,30,2.6,5,2,"none"],[0,5,0.7,3,2.5,"none"],[4.6,3,1.3,2.8,3.2,"none"],[4.6,6.5,2.4,2.8,3.8,"none"],[-5,2,1.3,3,3,"none"],[-5,5,2.4,3,3,"none"],[0,17,1.3,5,3,"none"],[-10,24,0.7,4,4,"none"],[-10,28,2,4,4,"none"]];
-let customTraining89=null;
-function trainingLayout89(){return (customTraining89||defaultTraining89).map(v=>v.slice());}
-function validateTraining89(rows){
- if(!Array.isArray(rows)||rows.length>60)throw Error('建物は0〜60個までです');
- const clean=rows.map((r,i)=>{if(!Array.isArray(r)||r.length!==6||!r.slice(0,5).every(v=>typeof v==='number'&&Number.isFinite(v)))throw Error('建物 '+(i+1)+' の数値が不正です');let [x,z,h,w,d,side]=r;if(h<.2||h>8||w<.6||w>20||d<.6||d>30||!['none','south','north','west','east'].includes(side))throw Error('建物 '+(i+1)+' のサイズ・階段が範囲外です');if(x-w/2< -16-1e-6||x+w/2>16+1e-6||z-d/2< -10-1e-6||z+d/2>34+1e-6)throw Error('建物 '+(i+1)+' が編集範囲外です');return r.slice();});
- for(let i=0;i<clean.length;i++)for(let j=0;j<i;j++){let [x,z,h,w,d]=clean[i],[X,Z,H,W,D]=clean[j];if(Math.abs(x-X)<(w+W)/2-1e-6&&Math.abs(z-Z)<(d+D)/2-1e-6&&!([clean[i],clean[j]].every(r=>defaultTraining89.some(o=>r.slice(0,5).every((v,k)=>v===o[k])))))throw Error('建物 '+(j+1)+' と '+(i+1)+' が重なっています');}
- return clean;
-}
-const mapEdits77 = {}; // MAP_EDITOR_PATCH_77
-function makeStages74(render=false,only=null,editor=null){
+function makeStages74(render=false,only=null){
 const C={stone:[.73,.78,.82],white:[.91,.94,.94],blue:[.22,.51,.77],teal:[.19,.57,.59],grass:[.32,.59,.32],wood:[.64,.43,.24],gold:[.91,.64,.17],dark:[.26,.36,.43],pink:[.94,.51,.67],red:[.75,.29,.24],glass:[.40,.71,.82],sand:[.82,.74,.61]};
-let V=[],st=null,portFaces=[],primitiveIndex=0,primitiveList=[],seenCubes=new Set();
-function primitive77(type,args,kind='visual'){
- const id=String(primitiveIndex++),[x,z,w,d,h,b,col]=args,editable=type==='cube'||type==='floor'||(type==='block'&&kind==='cover'&&w<=8&&d<=8&&h<=4);
- const initial={id,type,kind,x,z,w,d,h,b,col,editable};
- const patch=(editor?.patch??mapEdits77[st.id]??{})[id];
- let q=initial;
- if(patch&&editable){q={...initial,...patch};}
- if(editor)primitiveList.push({...q,original:initial});
- return q;
-}
+let V=[],st=null,portFaces=[],seenCubes=new Set();
 function tri(a,b,c,col){if(!render)return;let u=b.map((x,i)=>x-a[i]),v=c.map((x,i)=>x-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1,k=.87+.13*(n[0]*-.4+n[1]*.8+n[2]*.45)/l;for(let q of [a,b,c])V.push(...q,...col.map(x=>clamp(x*k,0,1)))}
 function quad(a,b,c,d,col){let start=V.length;tri(a,b,c,col);tri(a,c,d,col);if(render&&st){let pts=[a,b,c,d],axis=[0,1,2].find(k=>pts.every(p=>Math.abs(p[k]-a[k])<1e-7));if(axis===undefined)return;let u=(axis+1)%3,v=(axis+2)%3,lo=[Math.min(...pts.map(p=>p[u])),Math.min(...pts.map(p=>p[v]))],hi=[Math.max(...pts.map(p=>p[u])),Math.max(...pts.map(p=>p[v]))];if(hi[0]-lo[0]<1e-7||hi[1]-lo[1]<1e-7||!pts.every(p=>(Math.abs(p[u]-lo[0])<1e-7||Math.abs(p[u]-hi[0])<1e-7)&&(Math.abs(p[v]-lo[1])<1e-7||Math.abs(p[v]-hi[1])<1e-7)))return;let normal=Math.sign((b[u]-a[u])*(c[v]-a[v])-(b[v]-a[v])*(c[u]-a[u]));portFaces.push({start,axis,u,v,normal,plane:a[axis],rect:[lo[0],lo[1],hi[0],hi[1]],pts});}}
 // Remove overlapping regions of coplanar axis-aligned quads instead of stacking another surface.
@@ -46,9 +28,9 @@ for(let group of groups.values())for(let i=0;i<group.length;i++){let f=group[i],
 let out=[];for(let i=0;i<V.length;){let f=byStart.get(i);if(!f){out.push(...V.slice(i,i+18));i+=18;continue;}if(!f.parts){out.push(...V.slice(i,i+36));i+=36;continue;}let col=V.slice(i+3,i+6);for(let r of f.parts){let pts=f.pts.map(p=>{let t=p.slice();t[f.u]=Math.abs(p[f.u]-f.rect[0])<1e-7?r[0]:r[2];t[f.v]=Math.abs(p[f.v]-f.rect[1])<1e-7?r[1]:r[3];return t;});for(let k of [0,1,2,0,2,3])out.push(...pts[k],...col);}i+=36;}st.coplanar12={changed,removed,before:V.length/18,after:out.length/18};V=out;}
 
 function rawCube77(x,z,w,d,h,b,col){if(!render)return;const key=[x,z,w,d,h,b,...col].map(v=>Math.round(v*100000)).join(',');if(seenCubes.has(key))return;seenCubes.add(key);let a=x-w/2,c=x+w/2,e=z-d/2,f=z+d/2,t=b+h;quad([a,b,e],[c,b,e],[c,t,e],[a,t,e],col);quad([c,b,e],[c,b,f],[c,t,f],[c,t,e],col);quad([c,b,f],[a,b,f],[a,t,f],[c,t,f],col);quad([a,b,f],[a,b,e],[a,t,e],[a,t,f],col);quad([a,t,e],[c,t,e],[c,t,f],[a,t,f],col.map(v=>Math.min(1,v+.08)));quad([a,b,e],[a,b,f],[c,b,f],[c,b,e],col)}
-function cube(x,z,w,d,h,b,col){let q=primitive77('cube',[x,z,w,d,h,b,col]);if(!q.deleted)rawCube77(q.x,q.z,q.w,q.d,q.h,q.b,q.col);}
-function block(x,z,w,d,h,b=0,col=C.stone,kind='cover'){let q=primitive77('block',[x,z,w,d,h,b,col],kind);if(q.deleted)return;rawCube77(q.x,q.z,q.w,q.d,q.h,q.b,q.col);st.walls.push([q.x,q.z,q.w,q.b+q.h,q.d,q.b,q.col,kind]);}
-function floor(x,z,w,d,col,y=.012){let q=primitive77('floor',[x,z,w,d,0,y,col]);if(q.deleted)return;({x,z,w,d,col,b:y}=q);quad([x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2],col)}
+function cube(x,z,w,d,h,b,col){rawCube77(x,z,w,d,h,b,col);}
+function block(x,z,w,d,h,b=0,col=C.stone,kind='cover'){rawCube77(x,z,w,d,h,b,col);st.walls.push([x,z,w,b+h,d,b,col,kind]);}
+function floor(x,z,w,d,col,y=.012){quad([x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2],col)}
 function cylinder(x,z,r,h,b,col,n=24){for(let i=0;i<n;i++){let a=i*2*Math.PI/n,t=(i+1)*2*Math.PI/n,P=[x+r*Math.cos(a),b,z+r*Math.sin(a)],Q=[x+r*Math.cos(t),b,z+r*Math.sin(t)],R=[Q[0],b+h,Q[2]],S=[P[0],b+h,P[2]];quad(P,Q,R,S,col);tri([x,b+h,z],S,R,col)}}
 function ball(x,y,z,rx,ry,rz,col){let pt=(i,j)=>{let a=i*Math.PI/4,b=j*Math.PI/5;return[x+rx*Math.sin(b)*Math.cos(a),y+ry*Math.cos(b),z+rz*Math.sin(b)*Math.sin(a)]};for(let i=0;i<8;i++)for(let j=0;j<5;j++)quad(pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1),col)}
 function disc(x,z,r,col,y=.016){cylinder(x,z,r,.009,y,col,48)}
@@ -85,11 +67,8 @@ function border78(){if(!render)return;let [a,b,c,d]=st.bounds,col=[.04,.72,1],w=
  line(a,c,b,c);line(b,c,b,d);line(b,d,a,d);line(a,d,a,c);
  }
 function finish(){
- const additions=(editor?.patch??mapEdits77[st.id]??{}).additions??[];
- for(const a of additions){rawCube77(a.x,a.z,a.w,a.d,a.h,a.b,a.col);if(a.solid)st.walls.push([a.x,a.z,a.w,a.b+a.h,a.d,a.b,a.col,'cover']);}
  if(render){border78();cleanPort12();cleanTriangles77();}
- if(editor)st.editorObjects77=primitiveList;
- primitiveIndex=0;primitiveList=[];portFaces=[];seenCubes.clear();return st}
+ portFaces=[];seenCubes.clear();return st}
 function target(x,z){block(x,z,.12,.12,1.05,0,C.dark);block(x,z,.8,.18,.85,1.05,C.white);for(let j=0;j<3;j++){let r=.32-j*.1;for(let i=0;i<24;i++){let a=i*Math.PI/12,b=(i+1)*Math.PI/12;tri([x,1.48,z-.1-j*.002],[x+r*Math.cos(a),1.48+r*Math.sin(a),z-.1-j*.002],[x+r*Math.cos(b),1.48+r*Math.sin(b),z-.1-j*.002],j%2?C.white:C.red)}}}
 
 function openRoom(x,z,w,d,h,b,col,style='city'){
@@ -114,7 +93,7 @@ function canopy75(x,z,w,d,y,r,col=C.glass){let n=8;for(let k=0;k<n;k++){let z0=z
 function bus75(x,z){block(x,z,2.3,6.5,2.35,0,C.white);cube(x,z,2.35,6.55,.27,.4,C.grass);for(let q of [-1,1]){cube(x+q*1.16,z,.035,5.6,.75,1.3,C.dark);cube(x,z+q*3.26,1.9,.035,.84,1.28,C.glass);for(let k of [-2,2])cube(x+q*1.13,z+k,.32,.8,.7,.05,C.dark)}}
 function hvac75(x,z,y){block(x,z,1.65,1.1,.85,y,C.stone);cube(x,z-.56,1.4,.035,.55,y+.17,C.dark);for(let k=0;k<5;k++)cube(x,z-.585,1.3,.025,.035,y+.22+k*.1,C.stone)}
 function training(){
- const w=48,d=54,white=[.79,.84,.89],navy=[.15,.22,.32],grey=[.38,.44,.52],cyan=[.15,.78,.94],orange=[.98,.55,.20],floorCol=[.48,.54,.62];
+ const w=48,d=54,white=[.79,.84,.89],navy=[.15,.22,.32],grey=[.38,.44,.52],cyan=[.15,.78,.94],orange=[.98,.55,.20],floorCol=[.39,.46,.55];
  st={id:'training',name:'VIRTUAL LAB',walls:[],platforms:[],ramps:[],spawns:[[0,-18,0]],targets:[],bounds:[-16,32,-20,34],zones:[],desc:'仮想戦闘訓練施設。武器に体が触れると自動装備。初期CLASSIC ARENAの障害物配置。右の射撃レンジと手前の武器展示。移動BOTを撃破すると自動復活。',weaponRacks83:[],dummyPoints83:[]};V=[];
  // Ground markings are composed into non-overlapping rectangles, then emitted once.
  function paint88(list,x,z,W,D,col){let l=x-W/2,r=x+W/2,n=z-D/2,f=z+D/2,out=[];for(let q of list){let [a,b,c,d,k]=q,L=Math.max(a,l),R=Math.min(b,r),N=Math.max(c,n),F=Math.min(d,f);if(R-L<=1e-7||F-N<=1e-7){out.push(q);continue;}if(a<L-1e-7)out.push([a,L,c,d,k]);if(R<b-1e-7)out.push([R,b,c,d,k]);if(c<N-1e-7)out.push([L,R,c,N,k]);if(F<d-1e-7)out.push([L,R,F,d,k]);}out.push([l,r,n,f,col]);list.splice(0,list.length,...out);}
@@ -127,9 +106,9 @@ function training(){
  function wall(x,z,W,D,H,col=white){block(x,z,W,D,H,0,col);cube(x,z,W+.025,D+.025,.10,H,navy);cube(x,z,W+.035,D+.035,.07,.08,orange);}
  function obstacle(x,z,W,D,H){wall(x,z,W,D,H,grey);cube(x,z,W*.8,D*.8,.04,H+.10,white);}
  function platform(x,z,W,D,Y){deck(x,z,W,D,Y,navy);floor(x,z,W-.25,D-.25,grey,Y+.018);for(let e of [-1,1])floor(x+e*(W/2-.17),z,.12,D-.25,cyan,Y+.024)}
- panel(0,-15,20,8,[.25,.32,.42]);zone('武器に触れて装備',0,-15,20,8,2.6);
+ panel(0,-15,20,8,[.19,.26,.35]);zone('武器に触れて装備',0,-15,20,8,2.6);
  ['smg','shotgun','assault','sniper'].forEach((id,i)=>{let x=(i-1.5)*4,z=-15;paint(x,z,2.8,2,navy);paint(x,z,2.55,1.75,cyan);paint(x,z,2.28,1.48,[.21,.36,.49]);st.weaponRacks83.push({id,x,z,y:.93});});
- panel(24,12,14,40,[.31,.38,.48]);zone('射撃レンジ',24,12,14,40,3.4);
+ panel(24,12,14,40,[.23,.30,.40]);zone('射撃レンジ',24,12,14,40,3.4);
  for(let x of [19,22.3,25.7,29]){paint(x,-6,2.8,.14,orange);for(let j of [0,6,14,24])paint(x,j,2.8,.085,white);}
  for(let [x,z] of [[19,0],[22.3,6],[25.7,14],[29,24]])st.targets.push([x,z,0]);
  panel(0,12,31.5,43.5,[.39,.45,.53]);zone('CLASSIC ARENA・自由戦闘',0,12,32,44,4.8);
@@ -138,7 +117,7 @@ function training(){
  for(let z of [-19.8,33.8])paint(8,z,48,.4,cyan);
  st.patrolTargets85=[];st.jumpPads85=[];
  // Original BLOCK ARENA-inspired blockout: staggered independent boxes, not a uniform row of buildings.
- const rows=trainingLayout89();
+ const rows=defaultTraining89;
  for(let i=0;i<rows.length;i++){let [x,z,y,W,D]=rows[i];
    block(x,z,W,D,y,0,y>=2.5?[.68,.75,.82]:y>=1.8?[.53,.64,.73]:[.43,.54,.64]);
    let roof88=[];paint88(roof88,x,z,W-.18,D-.18,[.30,.38,.47]);
@@ -148,17 +127,27 @@ function training(){
    st.jumpPads85.push({x,z,y,w:W,d:D,side:-1});
  }
  {
-  st.editorWarnings89=[];
-  for(let i=0;i<rows.length;i++){let [x,z,h,w,d,side]=rows[i];if(side==='none')continue;let dx=side==='east'?1:side==='west'?-1:0,dz=side==='north'?1:side==='south'?-1:0,len=Math.max(2.6,h*2.5),width=Math.min(2.0,(dx?d:w)-.12),bx=x+dx*w/2,bz=z+dz*d/2,ax=bx+dx*len,az=bz+dz*len,cx=(ax+bx)/2,cz=(az+bz)/2,W=dx?len:width,D=dz?len:width;
-   if(width<.6||cx-W/2< -16||cx+W/2>16||cz-D/2< -10||cz+D/2>34||st.walls.some(q=>Math.abs(cx-q[0])<(W+q[2])/2-1e-6&&Math.abs(cz-q[1])<(D+q[4])/2-1e-6)){st.editorWarnings89.push('建物 '+(i+1)+'：階段を設置できる空間がありません');continue;}stair(ax,az,bx,bz,width,h);
-  }
-  // Choose up to three sufficiently wide roofs, then free ground corridors.
+   // Choose up to three sufficiently wide roofs, then free ground corridors.
   let sorted=rows.slice().sort((a,b)=>b[2]-a[2]);
   for(let r of sorted){if(st.patrolTargets85.length>=3)break;let [x,z,y,w,d]=r,axis=w>=d?'x':'z',range=Math.max(0,Math.max(w,d)/2-.45);if(Math.min(w,d)<.8||range<.35)continue;st.patrolTargets85.push({x,z,y,axis,range,speed:1.8+st.patrolTargets85.length*.28,phase:.8+st.patrolTargets85.length});}
   let candidates=[];for(let axis of ['x','z']){let fixedMin=axis==='x'?-9:-15,fixedMax=axis==='x'?33:15,lo=axis==='x'?-15:-9,hi=axis==='x'?15:33;for(let f=fixedMin;f<=fixedMax;f+=.8){let gaps=[[lo,hi]];for(let q of st.walls.concat(st.platforms)){let u=axis==='x'?q[1]:q[0],uw=axis==='x'?q[4]:q[2];if(q[5]>1.4||Math.abs(f-u)>uw/2+.45)continue;let v=axis==='x'?q[0]:q[1],vw=axis==='x'?q[2]:q[4],L=v-vw/2-.45,R=v+vw/2+.45;gaps=gaps.flatMap(([a,b])=>R<=a||L>=b?[[a,b]]:[[a,Math.min(b,L)],[Math.max(a,R),b]].filter(([a,b])=>b-a>1.2));}for(let [a,b] of gaps){let m=(a+b)/2;candidates.push({x:axis==='x'?m:f,z:axis==='x'?f:m,y:0,axis,range:Math.min(4.5,(b-a)/2),speed:2.1,phase:1.2,span:b-a});}}}
   candidates.sort((a,b)=>b.span-a.span);for(let q of candidates){if(st.patrolTargets85.length>=5)break;if(st.patrolTargets85.some(p=>p.y===0&&Math.hypot(p.x-q.x,p.z-q.z)<3))continue;delete q.span;st.patrolTargets85.push(q);}
-  if(st.patrolTargets85.length<5)st.editorWarnings89.push('空きスペース不足のため移動BOTは '+st.patrolTargets85.length+' 体です');
  }
+
+
+ // V80 reconstruction: visual-only facility finish; preserve pickup and combat collision.
+ const glyph80={"A":["000100","001100","001010","010010","011110","010001","010001","100001"],"B":["11110","10001","10001","10010","11111","10001","10001","11110"],"C":["001110","010001","100001","100000","100000","100001","010001","011110"],"D":["111100","100010","100001","100001","100001","100001","100010","111100"],"E":["11111","10000","10000","10000","11110","10000","10000","11111"],"F":["11111","10000","10000","10000","11110","10000","10000","10000"],"G":["001110","010011","100001","100000","100111","100001","010011","011101"],"H":["100001","100001","100001","100001","111111","100001","100001","100001"],"I":["1","1","1","1","1","1","1","1"],"J":["0001","0001","0001","0001","0001","1001","1001","0110"],"K":["10001","10010","10100","10100","11100","10100","10010","10001"],"L":["10000","10000","10000","10000","10000","10000","10000","11111"],"M":["1100011","1100011","1100011","1010101","1010101","1010101","1011001","1001001"],"N":["11001","11001","11001","10101","10101","10101","10011","10011"],"O":["0011100","0100010","1000001","1000001","1000001","1000001","0100010","0011100"],"P":["11110","10001","10001","10001","11110","10000","10000","10000"],"Q":["0011100","0100010","1000001","1000001","1000001","1000001","0100010","0011111"],"R":["11110","10001","10001","10001","11110","10011","10001","10001"],"S":["01110","10001","10000","01000","00111","00001","10001","01110"],"T":["11111","00100","00100","00100","00100","00100","00100","00100"],"U":["10001","10001","10001","10001","10001","10001","10001","01110"],"V":["100001","010001","010001","010010","001010","001010","001100","000100"],"W":["100011001","010011001","010011001","010101001","010101010","010100110","001100110","001000110"],"X":["10001","10010","01010","01100","01100","01010","10010","10001"],"Y":["10001","10001","01010","01010","00100","00100","00100","00100"],"Z":["11111","00001","00010","00100","00100","01000","10000","11111"],"0":["01110","11011","10001","10001","10001","10001","11011","01110"],"1":["011","101","001","001","001","001","001","001"],"2":["00110","01001","00001","00001","00010","00100","01000","11111"],"3":["01110","10001","00001","00110","00001","10001","10001","01110"],"4":["000010","000110","001010","001010","010010","111111","000010","000010"],"5":["01111","10000","10000","10110","11001","00001","10001","01110"],"6":["01110","01001","10001","11110","10001","10001","10001","01110"],"7":["11111","00001","00010","00010","00100","00100","01000","01000"],"8":["01110","10001","10001","01110","10001","10001","10001","01110"],"9":["01110","10001","10001","10001","01111","10001","10010","01110"]," ":["000"],"-":["11"]};
+ function label80(str,x,z,W,H,y,col=white){let g=[...str].map(c=>glyph80[c]||glyph80[' ']),n=g.reduce((a,v)=>a+v[0].length+1,0)-1,sz=Math.min(W/n,H/8),u=-n*sz/2;for(let v of g){for(let j=0;j<v.length;j++){let line=v[j];for(let k=0;k<line.length;){if(line[k]!=='1'){k++;continue;}let e=k+1;while(line[e]==='1')e++;let a=x+u+k*sz,b=x+u+e*sz,c=z+(j-4)*sz,f=c+sz*.9;quad([a,y,c],[b,y,c],[b,y,f],[a,y,f],col);k=e;}}u+=(v[0].length+1)*sz;}}
+ const ice=[.78,.94,1],deep=[.11,.18,.26];
+ for(let r of st.weaponRacks83){let {x,z,id}=r;cube(x,z,2.22,1.42,.12,.025,deep);cube(x,z,2.08,1.28,.045,.145,cyan);cube(x,z,1.96,1.16,.035,.190,navy);label80({smg:'SMG',shotgun:'SHOTGUN',assault:'ASSAULT',sniper:'SNIPER'}[id],x,z-1.48,2.7,.34,.025,ice);}
+ for(let x of [19,22.3,25.7,29]){paint(x,12,.055,32,[.34,.55,.67]);for(let z of [-3,3,9,17,27]){paint(x,z,2.55,.045,[.40,.50,.59]);}label80(String([19,22.3,25.7,29].indexOf(x)+1),x,-7,1,.6,.025,orange);}
+ for(let x of [17.3,30.7]){paint(x,12,.12,39,cyan);for(let z of [-5,5,15,25]){paint(x,z,.65,.32,orange);}}
+ label80('FIRING RANGE',24,-9,10,.75,.025,ice);
+ label80('WEAPON LAB',0,-18,9,.48,.025,ice);
+ label80('CLASSIC ARENA',0,-10.5,11,.52,.025,ice);
+ for(let x of [-9,9]){paint(x,-15,.18,5,cyan);paint(x,-15,.55,.18,orange);}
+ // Low-profile boundary fixtures are outside normal movement lanes; no new solid objects.
+ for(let x of [-15.5,31.5])for(let z of [-19.3,33.3]){cube(x,z,.32,.32,.10,.025,navy);cube(x,z,.23,.23,.06,.125,cyan);}
 
  flush88(ground88,.02);
  return finish();
@@ -194,7 +183,7 @@ function room8(x,z,w,d,y,h=3.6,level=G.mid){let t=.24;for(let s of [-1,1]){let z
 function sky(){
  // Rev29 phase 1: integrated terminal structural redesign; no decorative architecture yet.
  st={id:'skypark',name:'スカイパーク',walls:[],platforms:[],ramps:[],spawns:[[0,-32]],targets:[],bounds:[-38,38,-35,35],zones:[],desc:'Rev40：ホームのロッカー移設と中央広場・商業施設のロッカー増設。',minGround12:-.8,track29:[[-29.4,-25.4],[-18.4,-14.4]]};V=[];portFaces=[];
- const concrete=[.70,.72,.73],deckCol=[.72,.75,.77],dark=[.34,.39,.43],metal=[.44,.53,.59],cyan=[.10,.84,1],glass=[.49,.68,.77];
+ const concrete=[.64,.67,.70],deckCol=[.67,.70,.73],dark=[.32,.36,.40],metal=[.41,.48,.54],cyan=[.10,.84,1],glass=[.49,.68,.77];
  // Full rectangular lower foundation. The track beds are exactly 0.8 m below the platform.
  block(0,0,76,70,.8,-1.6,dark,'foundation29');
  for(let [a,b] of [[-38,-29.4],[-25.4,-18.4],[-14.4,38]])block((a+b)/2,0,b-a,70,.8,-.8,concrete,'ground29');
@@ -226,7 +215,7 @@ function sky(){
  stair24(-12.2,2,-12.2,12,3.4,0);
  // Central ground: keep a continuous perimeter vehicle lane surrounding the long passenger island.
  // Pedestrian island and lane marking stay at the same height during blockout.
- let road=[.37,.41,.44],island=[.67,.70,.72];
+ let road=[.30,.33,.36],island=[.59,.62,.65];
  function rounded29(cx,cz,rx,rz,r,col,y){let pts=[];for(let [sx,sz,a0] of [[1,1,0],[-1,1,Math.PI/2],[-1,-1,Math.PI],[1,-1,Math.PI*1.5]])for(let i=0;i<=12;i++){let a=a0+i*Math.PI/24;pts.push([cx+sx*(rx-r)+r*Math.cos(a),y,cz+sz*(rz-r)+r*Math.sin(a)]);}for(let i=0;i<pts.length;i++)tri([cx,y,cz],pts[i],pts[(i+1)%pts.length],col);}
  rounded29(2.8,-7,8.8,24,5.0,road,.008);rounded29(2.8,-7,3.3,16.6,3.0,island,.012);
  for(let z=-23;z<=8;z+=4)for(let x of [-2.85,8.45])floor(x,z,.09,1.9,[.89,.91,.90],.016);
@@ -1207,7 +1196,7 @@ function yard(){
  const additions73=[];
  function put73(name,x,z,w,d,y,h,fn){let n=outdoor60.length;place60(name,x,z,w,d,y,h,fn);if(outdoor60.length>n){additions73.push({name,x,z,y,w,d});zone(name,x,z,w,d,y+1.1);return true;}return false;}
  function gable73(a,b,c,d,y,rise,col,kind='roof73'){
-   const m=(c+d)/2;for(let e of [c,d]){let P=[a,y,e],Q=[b,y,e],R=[b,y+rise,m],S=[a,y+rise,m];quad(P,Q,R,S,col);roofPatch78(P,Q,R,S,col);}
+   const m=(c+d)/2;for(let e of [c,d]){let P=[a,y,e],Q=[b,y,e],R=[b,y+rise,m],S=[a,y+rise,m];quad(P,Q,R,S,col);roofPatch78(P,Q,R,S,col);if(col===roofTile)tileStrip59(P,Q,R,S,Math.max(3,Math.ceil((b-a)/.8)),2);}
    for(let x of [a,b])tri([x,y,c],[x,y+rise,m],[x,y,d],col);
    // roofPatch78 supplies collision and walkable surfaces.
    cube((a+b)/2,m,b-a,.13,.12,y+rise,frame);
@@ -1557,8 +1546,6 @@ function yard(){
 
 const builders={training,skypark:sky,port:yard,onsen:town};if(only)return builders[only]();return Object.fromEntries(Object.entries(builders).map(([id,fn])=>[id,fn()]));}
 const stages=makeStages74();Object.defineProperty(stages,'classic',{value:classicStage,enumerable:false});const battleStages74=['skypark','port','onsen'];let stage=classicStage;
-function editorMap77(id,patch){if(!['training','skypark','port','onsen'].includes(id))throw Error('Unknown stage');return makeStages74(true,id,{patch:patch??mapEdits77[id]??{}});}
-function editorPatches77(){return JSON.parse(JSON.stringify(mapEdits77));}
 function stageMeshData74(id){return Object.hasOwn(stages,id)&&id!=='classic'?makeStages74(true,id).mesh:null}
 const dummyPoints74=[[0,-12],[0,9],[-7,2],[7,2],[-14,-8],[14,1],[-4,17],[4,-17],[-16,4],[16,-4]];
 // Ground-level spawn positions, deterministic and distributed; never inside props or water.
@@ -1566,7 +1553,6 @@ for(const q of Object.values(stages)){let old=q.spawns[0],candidates=[];for(let 
 // Onsen spawn coordinates use [x,z,y]; other stages retain their existing [x,z] format.
 stages.onsen.spawns=[[-22,-22,0],[36,2,2],[-35,27,9],[14,-16,0],[-35,3,5.7],[21,27,4.5],[-35,-34,0],[17,-3,2],[-11,26,9],[36,-33,0],[-11,2,5.7],[6,34,4.5],[-36,-17,0],[20,11,2],[-22,34,9],[7,-34,0],[-23,11,5.7],[36,32,4.5],[-33,10,5.7],[6,11,2]];
 function setStage(id){const q=Object.hasOwn(stages,id)?stages[id]:classicStage;if(stage!==q){stage=q;walls.splice(0,walls.length,...q.walls);platforms.splice(0,platforms.length,...q.platforms);solids.splice(0,solids.length,...q.walls,...q.platforms);spawns.splice(0,spawns.length,...q.spawns)}return stage.id}
-function applyTraining89(rows){let clean=rows===null?null:validateTraining89(rows),old=customTraining89;customTraining89=clean;let next;try{next=makeStages74(false,'training');}catch(e){customTraining89=old;throw e;}let active=stage.id==='training';stages.training=next;if(active)setStage('training');return next;}
 function stageId(){return stage.id}function respawnPoint49(players,skip,index){if(stage.id==='onsen')return respawnOnsen80(players,skip,index);let enemies=players.filter(e=>e.id!==skip&&e.hp>0),best=spawns[index%spawns.length],score=-Infinity;for(let k=0;k<spawns.length;k++){let q=spawns[(index+k)%spawns.length];if(!insideStage(q[0],q[1],.6)||blocked(q[0],0,q[1]))continue;let v=enemies.length?Math.min(...enemies.map(e=>Math.hypot(e.x-q[0],e.z-q[1]))):Math.hypot(q[0]-(stage.bounds[0]+stage.bounds[1])/2,q[1]-(stage.bounds[2]+stage.bounds[3])/2);if(v>score){score=v;best=q}}return best}function respawnOnsen80(players,skip,index){
  const enemies=players.filter(e=>e.id!==skip&&e.hp>0&&Number.isFinite(e.x)&&Number.isFinite(e.z));
  let best=null,score=-Infinity;
@@ -1622,7 +1608,7 @@ function makePlayer(id=0,name='Player',type=0,spawn=0){let [x,z,y=0]=spawns[spaw
 function climbRiver16(p,i,dt,c){if(stage.id!=='onsen'||!stage.ladders16)return false;let vx=i.x*Math.cos(i.yaw)+i.z*Math.sin(i.yaw);for(let a of stage.ladders16){if(vx*a.e<.18||Math.abs(p.z-a.z)>.60||p.x*a.e<5.85||p.x*a.e>6.86||p.y>=a.top+.01||p.y<-.90)continue;let r=.32*c.size,xx=a.e*6.40;let yy=Math.min(a.top,p.y+3.6*dt);if(blocked(xx,yy,p.z,r))continue;p.x=xx;p.y=yy;p.vy=0;p.grounded=false;p.moving=true;p.phase=(p.phase+dt*5)%(Math.PI*2);p.targetBody=a.e*Math.PI/2;if(yy>=a.top-.001){let nx=a.e*7.60;if(!blocked(nx,a.top,p.z,r)){p.x=nx;p.y=a.top;p.grounded=true;}}return true;}return false;}
 function canal44(x,z){return !!stage.water41?.canal.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d);}
 function dry44(p,r){return p.z<14.8&&!canal44(p.x,p.z)&&p.grounded&&p.y>=-.001&&p.y<.08&&!blocked(p.x,0,p.z,r)&&Math.abs(groundAt(p.x,p.z,.01,r))<.02;}
-function returnWater44(p,r){let q=p.waterSafe44;if(!q||canal44(q[0],q[1])||q[1]>=14.8||blocked(q[0],0,q[1],r)||Math.abs(groundAt(q[0],q[1],.01,r))>.02){q=spawns.filter(v=>!canal44(v[0],v[1])&&v[1]<14.8&&!blocked(v[0],0,v[1],r)&&Math.abs(groundAt(v[0],v[1],.01,r))<.02).sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)-Math.hypot(b[0]-p.x,b[1]-p.z))[0]||spawns[0];}Object.assign(p,{x:q[0],y:0,z:q[1],vy:0,grounded:true,waterTime44:0,waterSwimming44:false,waterReturn44:1.5,moving:false});}
+function returnWater44(p,r){let q=p.waterSafe44;if(!q||canal44(q[0],q[1])||q[1]>=14.8||blocked(q[0],0,q[1],r)||Math.abs(groundAt(q[0],q[1],.01,r))>.02){q=spawns.filter(v=>!canal44(v[0],v[1])&&v[1]<14.8&&!blocked(v[0],0,v[1],r)&&Math.abs(groundAt(v[0],v[1],.01,r))<.02).sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)-Math.hypot(b[0]-p.x,b[1]-p.z))[0]||spawns[0];}faceCenter78(Object.assign(p,{x:q[0],y:0,z:q[1],vy:0,grounded:true,waterTime44:0,waterSwimming44:false,waterReturn44:1.5,moving:false}));}
 function swim44(p,i,dt,c){if(!stage.water41)return false;const r=.32*c.size,w=stage.water41; p.waterReturn44=Math.max(0,(p.waterReturn44||0)-dt);
  if(dry44(p,r)){p.waterSafe44=[p.x,p.z];p.waterTime44=0;p.waterSwimming44=false;}
  if(p.z>15&&p.y<=w.surface){returnWater44(p,r);return true;}
@@ -1640,7 +1626,7 @@ function swim44(p,i,dt,c){if(!stage.water41)return false;const r=.32*c.size,w=st
 function bank56(z){return z<=-15?0:z<-4?(z+15)*2/11:z<=12?2:z<20?2+(z-12)*2.5/8:4.5;}
 function inRiver56(x,z){return Math.abs(x)<4&&z>=-35&&z<=35;}
 function safeRiver56(x,z,y,r){return insideStage(x,z,r+.05)&&Math.abs(x)>4+r+.1&&Math.abs(y-bank56(z))<.20&&!blocked(x,y,z,r)&&Math.abs(groundAt(x,z,y+.02,r)-y)<.04;}
-function returnRiver56(p,r){let q=p.riverSafe56;if(!q||!safeRiver56(q[0],q[1],q[2],r)){let options=[];for(let x of [-5,-6,5,6,8])for(let z=Math.max(-33,p.z-8);z<=Math.min(33,p.z+8);z+=.5){let y=bank56(z);if(safeRiver56(x,z,y,r))options.push([x,z,y]);}q=options.sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)-Math.hypot(b[0]-p.x,b[1]-p.z))[0]||[-9,-29,0];}Object.assign(p,{x:q[0],z:q[1],y:q[2],vy:0,grounded:true,waterTime44:0,waterSwimming44:false,waterReturn44:1.5,moving:false});}
+function returnRiver56(p,r){let q=p.riverSafe56;if(!q||!safeRiver56(q[0],q[1],q[2],r)){let options=[];for(let x of [-5,-6,5,6,8])for(let z=Math.max(-33,p.z-8);z<=Math.min(33,p.z+8);z+=.5){let y=bank56(z);if(safeRiver56(x,z,y,r))options.push([x,z,y]);}q=options.sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)-Math.hypot(b[0]-p.x,b[1]-p.z))[0]||[-9,-29,0];}faceCenter78(Object.assign(p,{x:q[0],z:q[1],y:q[2],vy:0,grounded:true,waterTime44:0,waterSwimming44:false,waterReturn44:1.5,moving:false}));}
 function swimRiver56(p,i,dt,c){if(!stage.river56)return false;let r=.32*c.size,w=stage.river56,bank=bank56(p.z);p.waterReturn44=Math.max(0,(p.waterReturn44||0)-dt);
  if(p.grounded&&safeRiver56(p.x,p.z,p.y,r)){p.riverSafe56=[p.x,p.z,p.y];p.waterTime44=0;p.waterSwimming44=false;}
  if(!inRiver56(p.x,p.z)){p.waterSwimming44=false;p.waterTime44=0;return false;}
@@ -1662,7 +1648,7 @@ function climbRiver72(p,i,dt,c){
    if(vx*a.e<.12||Math.abs(p.z-a.z)>.65||p.x*a.e<3.10||p.x*a.e>=4.48-.001||p.y>a.top+.002||p.y<a.base-.15)continue;
    const top=p.y>=a.top-.0001,approach=(v,t,rate)=>v+clamp(t-v,-rate*dt,rate*dt),xx=approach(p.x,a.e*(top?4.48:3.64),top?3.0:4.2),zz=approach(p.z,a.z,4.2),yy=Math.min(a.top,p.y+4.2*dt);
    if(blocked(xx,yy,zz,r))continue;
-   if(top&&xx*a.e>=4.48-.001){Object.assign(p,{x:xx,y:a.top,z:zz,grounded:true,waterTime44:0,waterSwimming44:false,riverSafe56:[xx,zz,a.top]});}
+   if(top&&xx*a.e>=4.48-.001){faceCenter78(Object.assign(p,{x:xx,y:a.top,z:zz,grounded:true,waterTime44:0,waterSwimming44:false,riverSafe56:[xx,zz,a.top]}));}
    else Object.assign(p,{x:xx,y:yy,z:zz,grounded:false,waterSwimming44:true});
    p.vy=0;p.prevJump=!!i.j;p.moving=true;p.firing=false;p.phase=(p.phase+dt*5)%(Math.PI*2);p.targetBody=a.e*Math.PI/2;return true;
  }
@@ -1675,7 +1661,7 @@ settleGround52(p,.32*c.size);if(p.grounded)p.jumps=0;if(i.j&&!p.prevJump&&p.grou
 let n=Math.max(1,Math.hypot(i.x,i.z)),mx=i.x/n,mz=i.z/n,vx=mx*Math.cos(p.yaw)+mz*Math.sin(p.yaw),vz=-mx*Math.sin(p.yaw)+mz*Math.cos(p.yaw),steps=Math.max(1,Math.ceil(dt*120)),s=dt/steps,r=.32*c.size;
 for(let k=0;k<steps;k++){let oldY=p.y;if(!p.grounded){p.y+=p.vy*s-.5*c.gravity*s*s;p.vy-=c.gravity*s;if(stage.id!=='classic'&&p.vy>0&&blocked(p.x,p.y,p.z,r)){p.y=oldY;p.vy=0}if(p.vy<=0){let h=groundAt(p.x,p.z,oldY+(stage.id!=='classic'?groundTolerance52:0),r);if(stage.id!=='classic'){let ramp=rampAt(p.x,p.z,r,oldY);if(ramp!==null&&oldY>=ramp-rampLandingTolerance52)h=Math.max(h,ramp)}if(p.y<=h){p.y=h;p.vy=0;p.grounded=true}}}let speed=c.speed*(stage.water41&&p.y<-.05&&p.z<15?stage.water41.speed:1)*(p.speed48||1)*(i.heal&&!i.autoHeal?balance.healSpeed:1)*weaponFor(p).speed*(p.ads?weaponFor(p).adsSpeed:1),dx=vx*s*speed,dz=vz*s*speed;let yy=stepY(p.x,p.y,p.z,p.x+dx,p.z,r,p.grounded);if(!blocked(p.x+dx,yy,p.z,r)){p.x+=dx;p.y=yy}yy=stepY(p.x,p.y,p.z,p.x,p.z+dz,r,p.grounded);if(!blocked(p.x,yy,p.z+dz,r)){p.z+=dz;p.y=yy}if(stage.id!=='classic'){if(!p.grounded&&p.vy<=0){let h=groundAt(p.x,p.z,p.y+groundTolerance52,r);if(h>=p.y-.002){p.y=h;p.vy=0;p.grounded=true}}settleGround52(p,r)}else if(p.grounded&&groundAt(p.x,p.z,p.y,r)<p.y-.002)p.grounded=false}
 if(stage.water41&&p.z>15&&p.y<=stage.water41.surface){returnWater44(p,r);return;}
-if(stage.id!=='classic'&&(!insideStage(p.x,p.z,0)||p.y<(stage.minGround12===undefined?-.5:stage.minGround12-.45)||!Number.isFinite(p.y)||false)){let [x,z,y=0]=spawns[Math.abs(p.id||0)%spawns.length];Object.assign(p,{x,y,z,vy:0,grounded:true})}let m=Math.hypot(p.x-ox,p.z-oz);p.moving=m>.0001;p.phase=(p.phase+m*5)%(Math.PI*2);p.firing=(p.weapon==='shotgun'?!!p.traitRelease:!!i.f)&&(!i.heal||i.autoHeal)&&!p.reloadProgress&&p.ammo>0;if(!p.firing&&Math.hypot(vx,vz)>.08)p.targetBody=Math.atan2(vx,vz);
+if(stage.id!=='classic'&&(!insideStage(p.x,p.z,0)||p.y<(stage.minGround12===undefined?-.5:stage.minGround12-.45)||!Number.isFinite(p.y)||false)){let [x,z,y=0]=spawns[Math.abs(p.id||0)%spawns.length];faceCenter78(Object.assign(p,{x,y,z,vy:0,grounded:true}))}let m=Math.hypot(p.x-ox,p.z-oz);p.moving=m>.0001;p.phase=(p.phase+m*5)%(Math.PI*2);p.firing=(p.weapon==='shotgun'?!!p.traitRelease:!!i.f)&&(!i.heal||i.autoHeal)&&!p.reloadProgress&&p.ammo>0;if(!p.firing&&Math.hypot(vx,vz)>.08)p.targetBody=Math.atan2(vx,vz);
 }
 function cameraFor(p,c=config,orbit=true,prev=null,dt=1/30){let pivot=p.y+1.2*c.size;if(p.fps)return{x:p.x,y:p.y+1.65*c.size,z:p.z,d:0,pivotY:pivot};let py=prev?prev.pivotY+(pivot-prev.pivotY)*(1-Math.exp(-20*dt)):pivot,baseY=c.height-1.2*c.size,rad=Math.hypot(c.distance,baseY),baseElev=Math.atan2(baseY,c.distance),elev=orbit?clamp(baseElev-(p.pitch+.10),.025,1.38):baseElev,ux=-Math.sin(p.yaw)*Math.cos(elev),uz=-Math.cos(p.yaw)*Math.cos(elev),uy=Math.sin(elev),allowed=rad;// V53 camera uses the same deterministic collision distance on server and client.
 let origin=[p.x+ux*.12,py+uy*.12,p.z+uz*.12],dir=[ux,uy,uz],hit=wallRay(origin,dir,.13);if(hit+.12<=rad)allowed=Math.max(.12,hit+.12-.16);let d=prev?Math.min(allowed,prev.d+(allowed-prev.d)*(1-Math.exp(-9*dt))):allowed;return{x:p.x+ux*d,y:py+uy*d,z:p.z+uz*d,d,pivotY:py}}
@@ -1828,5 +1814,6 @@ function advice63(previous,p,targets,world,now,autoHeal=false,full=true){
 }
 function touchWeapon84(p){if(stage.id!=='training'||p.hp<=0)return null;const radius=.32*config.size,head=p.y+2.48*config.size;let hit=null;for(const r of stage.weaponRacks83){if(Math.abs(r.x-p.x)<=1.12+radius&&Math.abs(r.z-p.z)<=.45+radius&&p.y<=r.y+.28&&head>=r.y-.25){hit=r;break;}}if(hit&&p.weapon!==hit.id)equip(p,hit.id);return hit;}
 
-return{faceCenter78,editorMap77,editorPatches77,trainingLayout89,trainingPatrol85,touchWeapon84,stageMeshData74,battleStages74,parkTargets74,parkDummyStep74,abilityEnergy72,abilityStatus72,activeAbility71,dashDisplay71,clearAbility71,weaponRange70,adsAllowed64,guideWalk64,advice63,lookFrame63,stableGuide62,guidePath62,lookDelta62,lookStep62,trainingCamera62,trainingBots59,trainingBotStep59,tactical58,grappleSlide56,protected55,networkClock54,networkSample54,networkPlayout54,qualityScale54,autoTarget53,nearby53,interpolationTime52,settleGround52,abilityTapWindow,createAbilityTap,stages,setStage,stageId,respawnPoint49,withStage,insideStage,rampAt,abilityConfig,skills48,ults48,abilityInit,abilityWorld,abilityEquip,abilityUse,abilityTick,abilityDeath,abilityMove,abilityAim,abilityVolley,abilityPublic,abilityLOS,abilityWallHit,resetTrait,weaponInput,shotInterval,finishShot,traitDescription,weapons,weaponIds,weaponFor,balance,equip,exportBalance,applyBalance,fireVolley,combat,damageFor,clamp,ad,walls,platforms,solids,config,spawns,overlap,blocked,groundAt,camBlocked,raybox,wallRay,makePlayer,movement,cameraFor,aimTarget,bob,aimBody,muzzlePos,fire,encodeSnapshot,decodeSnapshot};
+
+return{faceCenter78,trainingPatrol85,touchWeapon84,stageMeshData74,battleStages74,parkTargets74,parkDummyStep74,abilityEnergy72,abilityStatus72,activeAbility71,dashDisplay71,clearAbility71,weaponRange70,adsAllowed64,guideWalk64,advice63,lookFrame63,stableGuide62,guidePath62,lookDelta62,lookStep62,trainingCamera62,trainingBots59,trainingBotStep59,tactical58,grappleSlide56,protected55,networkClock54,networkSample54,networkPlayout54,qualityScale54,autoTarget53,nearby53,interpolationTime52,settleGround52,abilityTapWindow,createAbilityTap,stages,setStage,stageId,respawnPoint49,withStage,insideStage,rampAt,abilityConfig,skills48,ults48,abilityInit,abilityWorld,abilityEquip,abilityUse,abilityTick,abilityDeath,abilityMove,abilityAim,abilityVolley,abilityPublic,abilityLOS,abilityWallHit,resetTrait,weaponInput,shotInterval,finishShot,traitDescription,weapons,weaponIds,weaponFor,balance,equip,exportBalance,applyBalance,fireVolley,combat,damageFor,clamp,ad,walls,platforms,solids,config,spawns,overlap,blocked,groundAt,camBlocked,raybox,wallRay,makePlayer,movement,cameraFor,aimTarget,bob,aimBody,muzzlePos,fire,encodeSnapshot,decodeSnapshot};
 });

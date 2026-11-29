@@ -1,0 +1,5 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),A=require('../public/shared');
+const input=(yaw,z=0)=>({x:0,z,yaw,pitch:0,fps:false,j:false,f:false,ads:false});
+function walk(id,x,z,y,yaw,sec){return A.withStage(id,()=>{let p=A.makePlayer();Object.assign(p,{x,z,y,grounded:true});for(let k=0;k<sec*120;k++)A.movement(p,input(yaw,1),1/120);return p})}
+test('BVH ray results match exhaustive collision on every map, including camera padding',()=>{let seed=7421;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};for(let id of ['classic',...Object.keys(A.stages)])A.withStage(id,()=>{for(let k=0;k<500;k++){let o=[rnd()*70-35,rnd()*15-2,rnd()*70-35],d=[rnd()*2-1,rnd()*2-1,rnd()*2-1],pad=k%2?.13:0,t=Infinity;for(let b of A.solids){let v=A.raybox(o,d,[b[0]-b[2]/2-pad,(b[5]||0)-pad,b[1]-b[4]/2-pad],[b[0]+b[2]/2+pad,b[3]+pad,b[1]+b[4]/2+pad]);t=Math.min(t,v)}let actual=A.wallRay(o,d,pad);assert.ok(actual===t||Math.abs(actual-t)<1e-8)}})});

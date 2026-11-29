@@ -12,7 +12,7 @@ if not exist "package.json" goto nofiles
 if not exist "server.js" goto nofiles
 if not exist "public\index.html" goto nofiles
 echo.
-echo === BLOCK ARENA UPDATE ===
+echo === AZULIKE UPDATE ===
 git remote -v
 git status --short
 if errorlevel 1 goto failed
@@ -20,16 +20,24 @@ echo.
 echo Review the files above. Do not upload secrets or unrelated files.
 choice /c YN /m "Commit game changes and push to origin/main"
 if errorlevel 2 goto cancelled
-git add -- package.json server.js simulation.js rooms.js public balance.example.json UpdateGame.bat
+git add -A -- package.json server.js simulation.js rooms.js public test balance.example.json UpdateGame.bat
 if errorlevel 1 goto failed
-for %%F in (package-lock.json render.yaml .gitignore README.md) do if exist "%%F" (
+for %%F in (package-lock.json render.yaml .gitignore README.md UPDATE_V81.md) do if exist "%%F" (
   git add -- "%%F"
   if errorlevel 1 goto failed
 )
+for %%F in (index.html client.html shared.js StartMapEditor.bat ApplyMapEdits.bat tools/map-editor UPDATE_V77.md UPDATE_V78.md UPDATE_V79.md UPDATE_V80.md) do (
+  git ls-files --error-unmatch -- "%%F" >nul 2>&1
+  if not errorlevel 1 (
+    git add -u -- "%%F"
+    if errorlevel 1 goto failed
+  )
+)
+
 git diff --cached --quiet
 if errorlevel 2 goto failed
 if errorlevel 1 (
-  git commit -m "Update BLOCK ARENA"
+  git commit -m "Update AZULIKE"
   if errorlevel 1 goto failed
 )
 git push origin main
@@ -42,13 +50,13 @@ exit /b 0
 echo Git was not found. Install Git for Windows first.
 goto failed
 :norepo
-echo Put this file in the cloned BLOCK ARENA Git repository.
+echo Put this file in the cloned AZULIKE Git repository.
 goto failed
 :wrongbranch
 echo Switch to the main branch before running this script.
 goto failed
 :nofiles
-echo The game server files are missing. Install the V14 project first.
+echo The game server files are missing. Install the V81 project first.
 goto failed
 :cancelled
 echo Cancelled. No changes were staged by this script.
