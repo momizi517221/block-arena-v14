@@ -1565,18 +1565,57 @@ function yard(){
  st.onsen55={floors,flights,bridges,lots};return finish();
 }
 
+function originalPark51(){const w=[],f=[],ramps=[],sp=[],C=0,con=[.74,.79,.81],green=[.28,.49,.30],metal=[.38,.48,.53],stairs=[.76,.65,.48];const add=(arr,x,z,ww,h,d,b,col,kind)=>arr.push([x,z+C,ww,h,d,b,col,kind]);const deck=(x,z,ww,d,col=con)=>add(f,x,z,ww,4,d,3.7,col,'deck');const cover=(x,z,ww,d,h,b=0,col=green)=>add(w,x,z,ww,b+h,d,b,col,'cover');
+for(let n of [-1,1]){deck(0,n*24,40,5);deck(n*24,0,5,40);deck(0,n*15.5,4,18);deck(n*15.5,0,18,4);for(let k of [-16,16]){cover(k,n*24,1.2,1.2,3.7,0,con);cover(n*24,k,1.2,1.2,3.7,0,con)}
+for(let k of [-12,12]){cover(k,n*24+(k>0?.9:-.9),2,1.2,1.8,4,metal);cover(n*24+(k>0?.9:-.9),k,1.2,2,1.8,4,metal)}
+// outer rail: divided into short posts and beams, with openings for dropping down
+for(let k=-18;k<=18;k+=6){add(w,k,n*26.42,.12,5,.12,4,metal,'rail');add(w,n*26.42,k,.12,5,.12,4,metal,'rail');if(k<18&&k!==0){add(w,k+3,n*26.42,5.88,5,.11,4.88,metal,'rail');add(w,n*26.42,k+3,.11,5,5.88,4.88,metal,'rail')}}}
+for(let sx of [-1,1])for(let sz of [-1,1]){const col=sx<0?(sz<0?[.28,.53,.76]:[.33,.64,.39]):(sz<0?[.77,.34,.30]:[.77,.66,.28]);deck(sx*24,sz*24,8,8,col);cover(sx*25.3,sz*25.3,2.6,2.6,2,4,col);for(let [x,z,ww,d,h] of [[10,10,3,3,2],[18,10,2.6,2,1],[10,18,2,2.6,1],[18,18,3,3,2.1]])cover(sx*x,sz*z,ww,d,h);cover(sx*7.5,sz*7.5,1.2,1.2,3.7,0,con);sp.push([sx*27,sz*17+C],[sx*17,sz*27+C],[sx*27,sz*8+C],[sx*8,sz*27+C]);}
+// Park props, kept clear of stairs, spokes, and spawn corridors.
+for(let sx of [-1,1])for(let sz of [-1,1]){
+let x=sx*14,z=sz*14;if(sz<0){cover(x,z,.42,.42,2.25,0,[.48,.34,.22]);cover(x,z,2.25,2.25,1.05,2.12,sx<0?[.25,.53,.30]:[.94,.64,.24]);}
+cover(sx*15.5,sz*10,1.7,.5,.62,0,[.64,.48,.32]);cover(sx*15.5,sz*10-.27,1.7,.12,.5,.62,[.64,.48,.32]);
+cover(sx*9,sz*23,1.1,1.7,.8,0,[.48,.56,.42]);
+// shelter: walkable beneath the roof, with solid pillars
+let rx=sx*20.8,rz=sz*5.5;for(let dx of [-1,1])for(let dz of [-1,1])cover(rx+dx*1.15,rz+dz*.8,.22,.22,2.55,0,con);cover(rx,rz,2.7,2.0,.18,2.55,con);
+// Different landmark colors share the same collision geometry.
+cover(sx*20.8,sz*24,1.3,.5,.8,4,[.51,.61,.48]);
+}
+// central circular platform: collision and mesh use the same narrow slabs.
+for(let z=-6.75;z<7;z+=.5){let x=Math.sqrt(Math.max(0,49-Math.pow(Math.abs(z)+.25,2))),pieces=[[-x,x]];for(let [x1,x2,z1,z2] of [[2.1,6.5,-13,-5],[5,13,2.1,6.5],[-6.5,-2.1,5,13],[-13,-5,-6.5,-2.1]]){if(z+.25<=z1||z-.25>=z2)continue;pieces=pieces.flatMap(([a,b])=>x2<=a||x1>=b?[[a,b]]:[[a,Math.min(b,x1)],[Math.max(a,x2),b]].filter(q=>q[1]-q[0]>.01))}for(let [a,b] of pieces)if(b-a>.01)deck((a+b)/2,z,b-a,.5)}
+cover(0,0,3,3,2.5,4,[.31,.56,.65]);cover(0,0,1.7,1.7,3.7,0,con);
+// Four offset stairs, separate from the four elevated spokes. Rotation of the north stair.
+for(let k=0;k<4;k++){let rot=(x,z)=>k===0?[x,z]:k===1?[-z,x]:k===2?[-x,-z]:[z,-x];let [ax,az]=rot(4.3,-13),[bx,bz]=rot(4.3,-5);ramps.push({ax,az:az+C,bx,bz:bz+C,width:4,length:8});for(let step=0;step<16;step++){let [x,z]=rot(4.3,-13+(step+.5)*.5);add(w,x,z,k%2?.5:4,(step+1)*.25,k%2?4:.5,0,stairs,'step')}let [x,z]=rot(4.3,-4.2);deck(x,z,k%2?1.6:4,k%2?4:1.6);}
+for(let n of [-1,1]){cover(n*30,0,.8,60,4,0,metal);cover(0,n*30,60,.8,4,0,metal)}
+return{id:'skypark',name:'SKY PARK',walls:w,platforms:f,spawns:sp,targets:[[-13,-9,0],[13,9,0],[0,-12,4],[24,10,4],[-24,-10,4]],bounds:[-30,30,-30,30],ramps};}
 function park87(){
- greyBase('park','公園',60,60,[0,-25],'中央踊り場と四方向の階段を持つ立体公園（旧案を参考に再構成）');
- const stone=[.78,.82,.84],green=[.38,.65,.40];
- for(const [x,z,w,d] of [[-20,-20,14,14],[20,-20,14,14],[-20,20,14,14],[20,20,14,14]]){floor(x,z,w,d,green,.012);for(const dx of [-4,4]){tree(x+dx,z-4);bench(x+dx,z+4);}}
- greyDeck(0,0,12,12,3,stone);
- for(const x of [-4,4])for(const z of [-4,4])block(x,z,.65,.65,2.68,0,G.wall);
- for(const [ax,az,bx,bz] of [[0,-18,0,-6],[0,18,0,6],[-18,0,-6,0],[18,0,6,0]])greyStair(ax,az,bx,bz,4,3);
- for(const [x,z,w,d] of [[-11,-4,7,3],[11,4,7,3],[-4,11,3,7],[4,-11,3,7]]){greyDeck(x,z,w,d,3,stone);}
- for(const [x,z] of [[-10,-10],[10,10],[-10,10],[10,-10],[-22,0],[22,0],[0,22],[0,-22]]){planter(x,z,2.5,1.2);lamp(x,z+1.3);}
- for(const [x,z] of [[-22,-12],[22,12],[-12,22],[12,-22]])shelter(x,z,5,3);
- for(const [x,z] of [[-4,-4],[4,4]])planter(x,z,2,1,3);
- zone('中央踊り場',0,0,12,12,3);return finish();
+ base('park','公園',60,60,[-27,-17],'V51の円形踊り場・四方向階段・高架を復元した立体公園','park');
+ const original=originalPark51();
+ for(const b of original.walls.concat(original.platforms)){
+   const [x,z,w,t,d,y,col,kind]=b; cube(x,z,w,d,t-y,y,col);
+   (kind==='deck'?st.platforms:st.walls).push(b.slice());
+ }
+ st.ramps=original.ramps.map(r=>({...r,base:0,rise:4}));
+ st.spawns=original.spawns.map(q=>q.slice()); st.targets=original.targets;
+ const green=[.38,.65,.38],gold=[.90,.69,.29],aqua=[.42,.73,.86],violet=[.67,.59,.77];
+ // Distinct surfaces within the four ground quadrants, leaving central and outer routes open.
+ for(const [sx,sz,col,name] of [[-1,-1,green,'休憩広場'],[1,-1,gold,'遊具広場'],[-1,1,aqua,'噴水広場'],[1,1,violet,'石畳広場']]){
+   floor(sx*16,sz*16,21,21,col,.023);zone(name,sx*16,sz*16,21,21,0);
+   for(let i=0;i<5;i++){let q=6+i*4;floor(sx*q,sz*16,.07,20.9,[.82,.85,.85],.027);floor(sx*16,sz*q,20.9,.07,[.82,.85,.85],.027);}
+ }
+ // NW rest: wooden paving, trees and a vending machine; pillars support a real roof.
+ floor(-20,-14,6,5,C.wood,.032);shelter(-20,-14,5,3);vending(-12,-20);tree(-22,-19);bench(-18,-20);
+ // NE playground: low, walkable stepping blocks and a bright slide-like ramp with collision.
+ for(const [x,z,h] of [[12,-20,.35],[14,-20,.65],[16,-20,.95]])block(x,z,1.45,1.6,h,0,gold);
+ block(21,-14,2.4,2.6,1.45,0,C.blue);stair(21,-19,21,-15.3,2,1.45);for(const x of [19.85,22.15])block(x,-14,.12,2.5,.5,1.45,C.red,'rail');
+ // SW fountain: a low solid basin (no swimming), with a distinct water-colored top and flower beds.
+ for(let i=0;i<12;i++){let z=-2.75+i*.5,x=Math.sqrt(Math.max(0,9-(Math.abs(z)+.25)**2));if(x>.01)block(-14,14+z,2*x,.5,.75,0,C.white);}
+ disc(-14,14,2.65,aqua,.765);cylinder(-14,14,.48,1.12,.75,C.blue);cylinder(-14,14,.78,.12,1.87,C.white);block(-14,14,.96,.96,1.12,.75,C.blue);
+ for(const x of [-21,-11]){planter(x,20,2.2,1.2,0,C.pink);for(let i=0;i<4;i++)ball(x-.75+i*.5,.99,20,.17,.16,.17,i%2?C.gold:C.pink);}
+ // SE stone plaza: geometric sculpture and sign, contrasting straight lines.
+ floor(16,16,8,8,[.74,.76,.80],.032);block(14,14,2.5,2.5,.55,0,C.stone);block(14,14,1.4,1.4,2.8,.55,violet);cube(14,14,1.8,1.8,.20,3.35,C.white);board(12,20,2.2);
+ zone('中央踊り場',0,0,14,14,4);
+ return finish();
 }
 const builders={training,skypark:sky,port:yard,onsen:town,park:park87};if(only)return builders[only]();return Object.fromEntries(Object.entries(builders).map(([id,fn])=>[id,fn()]));}
 const stages=makeStages74();Object.defineProperty(stages,'classic',{value:classicStage,enumerable:false});const battleStages74=['skypark','port','onsen','park'];let stage=classicStage;
