@@ -203,7 +203,7 @@ function posts(x,z,w,d,y){for(let a of [-1,1])for(let b of [-1,1])block(x+a*(w/2
 function room8(x,z,w,d,y,h=3.6,level=G.mid){let t=.24;for(let s of [-1,1]){let zz=z+s*d/2,xx=x+s*w/2;for(let e of [-1,1]){let len=(w-3.2)/2;let px=x+e*(1.6+len/2);block(px,zz,len,t,.66,y,G.wall);block(px,zz,len,t,h-2.25,y+2.25,G.wall);block(x+e*(w/2-.15),zz,.3,t,h,y,G.mass)}block(x,zz,3.2,t,h-2.45,y+2.45,G.wall);let len=(d-3.2)/2;for(let e of [-1,1]){let pz=z+e*(1.6+len/2);block(xx,pz,t,len,.66,y,G.wall);block(xx,pz,t,len,h-2.25,y+2.25,G.wall)}block(xx,z,t,3.2,h-2.45,y+2.45,G.wall)}greyDeck(x,z,w+.15,d+.15,y+h,level);for(let s of [-1,1])gc(x+s*(w*.30),z-d*.28,1.5,1,y,.85);floor(x,z,w-.4,d-.4,G.ground,y+.015)}
 function sky(){
  // Rev29 phase 1: integrated terminal structural redesign; no decorative architecture yet.
- st={id:'skypark',name:'スカイパーク',walls:[],platforms:[],ramps:[],spawns:[[0,-32]],targets:[],bounds:[-38,38,-35,35],zones:[],desc:'Rev40：ホームのロッカー移設と中央広場・商業施設のロッカー増設。',minGround12:-.8,track29:[[-29.4,-25.4],[-18.4,-14.4]]};V=[];portFaces=[];
+ st={id:'skypark',name:'都会',walls:[],platforms:[],ramps:[],spawns:[[0,-32]],targets:[],bounds:[-38,38,-35,35],zones:[],desc:'Rev40：ホームのロッカー移設と中央広場・商業施設のロッカー増設。',minGround12:-.8,track29:[[-29.4,-25.4],[-18.4,-14.4]]};V=[];portFaces=[];
  const concrete=[.83,.86,.89],deckCol=[.87,.89,.92],dark=[.32,.36,.40],metal=[.41,.48,.54],cyan=[.10,.84,1],glass=[.67,.87,.97];
  // Full rectangular lower foundation. The track beds are exactly 0.8 m below the platform.
  block(0,0,76,70,.8,-1.6,dark,'foundation29');
@@ -579,7 +579,7 @@ function sky(){
 }
 function yard(){
  // Rev41: tourist harbour blockout. Structures, walkable decks, water and collision only.
- st={id:'port',name:'観光港',walls:[],platforms:[],ramps:[],spawns:[[4,-7]],targets:[],bounds:[-38,38,-35,35],zones:[],desc:'Rev54：商業施設の外階段を2階までに変更。踊り場の手すりと屋上接続通路を撤去。',minGround12:-2.4,water41:{speed:.6,limit:12,surface:-.08,canal:[[-13,-8,-25,15],[-8,38,-25,-20]],sea:[-38,38,15,35]}}; V=[];portFaces=[];
+ st={id:'port',name:'港',walls:[],platforms:[],ramps:[],spawns:[[4,-7]],targets:[],bounds:[-38,38,-35,35],zones:[],desc:'Rev54：商業施設の外階段を2階までに変更。踊り場の手すりと屋上接続通路を撤去。',minGround12:-2.4,water41:{speed:.6,limit:12,surface:-.08,canal:[[-13,-8,-25,15],[-8,38,-25,-20]],sea:[-38,38,15,35]}}; V=[];portFaces=[];
  const stone=[.72,.69,.63],deckCol=[.76,.75,.70],baseCol=[.36,.42,.45],brick=[.65,.45,.38],ship=[.88,.90,.90],steel=[.42,.48,.51],water=[.27,.52,.66],cyan=[.10,.84,1],wood=[.66,.55,.42],cream=[.88,.82,.74],roofC=[.43,.26,.18],green=[.34,.58,.36];
  const floors=[],flights=[],bridge41=[],recover41=[];
  function slab(a,b,c,d,y,col=deckCol,t=.24,kind='slab41'){if(b-a<.01||d-c<.01)return;block((a+b)/2,(c+d)/2,b-a,d-c,t,y-t,col,kind);floors.push({a,b,c,d,y,kind});}
@@ -895,7 +895,7 @@ function yard(){
  st.harbor41={floors,flights,bridges:bridge41,recovery:recover41};return finish();
 }function town(){
  // Rev55 / Phase 1: terraced mountain spa town, walkable structural blockout.
- st={id:'onsen',name:'湯ノ橋温泉街',walls:[],platforms:[],ramps:[],spawns:[[-9,-29]],targets:[],bounds:[-38,38,-35,35],zones:[],desc:'Rev80：対戦用最終調整・復活地点分散・安全な復活選択・遮蔽物改善。',minGround12:-6.68,river56:{speed:.6,limit:12,depth:3.68,drop:3},riverLadders72:[]};V=[];portFaces=[];
+ st={id:'onsen',name:'温泉街',walls:[],platforms:[],ramps:[],spawns:[[-9,-29]],targets:[],bounds:[-38,38,-35,35],zones:[],desc:'Rev80：対戦用最終調整・復活地点分散・安全な復活選択・遮蔽物改善。',minGround12:-6.68,river56:{speed:.6,limit:12,depth:3.68,drop:3},riverLadders72:[]};V=[];portFaces=[];
  const earth=[.40,.41,.42],pave=[.43,.44,.45],river=[.29,.54,.63],stone=[.47,.48,.49],timber=[.43,.30,.21],wood=[.32,.23,.17],cream=[.80,.76,.68],green=[.43,.51,.34];
  const floors=[],flights=[],bridges=[],lots=[];
  function slab(a,b,c,d,y,col=cream,t=.25,kind='onsenFloor55'){if(b-a>.005&&d-c>.005){block((a+b)/2,(c+d)/2,b-a,d-c,t,y-t,col,kind);floors.push({a,b,c,d,y,kind});}}
@@ -1565,8 +1565,21 @@ function yard(){
  st.onsen55={floors,flights,bridges,lots};return finish();
 }
 
-const builders={training,skypark:sky,port:yard,onsen:town};if(only)return builders[only]();return Object.fromEntries(Object.entries(builders).map(([id,fn])=>[id,fn()]));}
-const stages=makeStages74();Object.defineProperty(stages,'classic',{value:classicStage,enumerable:false});const battleStages74=['skypark','port','onsen'];let stage=classicStage;
+function park87(){
+ greyBase('park','公園',60,60,[0,-25],'中央踊り場と四方向の階段を持つ立体公園（旧案を参考に再構成）');
+ const stone=[.78,.82,.84],green=[.38,.65,.40];
+ for(const [x,z,w,d] of [[-20,-20,14,14],[20,-20,14,14],[-20,20,14,14],[20,20,14,14]]){floor(x,z,w,d,green,.012);for(const dx of [-4,4]){tree(x+dx,z-4);bench(x+dx,z+4);}}
+ greyDeck(0,0,12,12,3,stone);
+ for(const x of [-4,4])for(const z of [-4,4])block(x,z,.65,.65,2.68,0,G.wall);
+ for(const [ax,az,bx,bz] of [[0,-18,0,-6],[0,18,0,6],[-18,0,-6,0],[18,0,6,0]])greyStair(ax,az,bx,bz,4,3);
+ for(const [x,z,w,d] of [[-11,-4,7,3],[11,4,7,3],[-4,11,3,7],[4,-11,3,7]]){greyDeck(x,z,w,d,3,stone);}
+ for(const [x,z] of [[-10,-10],[10,10],[-10,10],[10,-10],[-22,0],[22,0],[0,22],[0,-22]]){planter(x,z,2.5,1.2);lamp(x,z+1.3);}
+ for(const [x,z] of [[-22,-12],[22,12],[-12,22],[12,-22]])shelter(x,z,5,3);
+ for(const [x,z] of [[-4,-4],[4,4]])planter(x,z,2,1,3);
+ zone('中央踊り場',0,0,12,12,3);return finish();
+}
+const builders={training,skypark:sky,port:yard,onsen:town,park:park87};if(only)return builders[only]();return Object.fromEntries(Object.entries(builders).map(([id,fn])=>[id,fn()]));}
+const stages=makeStages74();Object.defineProperty(stages,'classic',{value:classicStage,enumerable:false});const battleStages74=['skypark','port','onsen','park'];let stage=classicStage;
 function stageMeshData74(id){return Object.hasOwn(stages,id)&&id!=='classic'?makeStages74(true,id).mesh:null}
 const dummyPoints74=[[0,-12],[0,9],[-7,2],[7,2],[-14,-8],[14,1],[-4,17],[4,-17],[-16,4],[16,-4]];
 // Ground-level spawn positions, deterministic and distributed; never inside props or water.
