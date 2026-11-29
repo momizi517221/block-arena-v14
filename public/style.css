@@ -272,3 +272,31 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-touch-c
 #arena #equipHome48 .equipTiles48 button>span{font-size:clamp(20px,6vh,40px)}
 #arena #equipHome48 .equipTiles48 button>b{font-size:clamp(12px,2.5vw,24px)}
 @media(max-width:600px){#arena #general{grid-template-columns:minmax(80px,26%) minmax(0,1fr)}#arena #guideGrid66{grid-template-columns:minmax(80px,28%) minmax(0,1fr)}#arena #roomGrid69{grid-template-columns:minmax(0,1fr)}#arena #abilityHud48{width:min(270px,60vw)}}
+/* V93: one full-width HUD track, safe menu headers and compact online forms. */
+#arena #abilityHud48{grid-template-columns:minmax(0,1fr)!important;width:min(470px,42%,calc(100% - 24px))!important;left:50%;right:auto;transform:translateX(-50%);box-sizing:border-box}
+#arena #abilityHud48 #direction58,#arena #abilityHud48 .abilitySlots48,#arena #abilityHud48 .abilityGauge48,#arena #abilityHud48 #abilityMessage48{grid-column:1/-1!important;width:100%;min-width:0;box-sizing:border-box;margin-inline:0}
+#arena #abilityHud48 .abilitySlots48{grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-inline:4px}
+#arena #abilityHud48 .abilityGauge48{grid-row:3}
+#arena #abilityHud48 #direction58{grid-row:1}
+#arena #abilityHud48 #abilityMessage48{grid-row:4}
+#arena #abilityHud48 #abilityMessage48:empty{display:none}
+#arena #abilityHud48 .abilitySlot48{min-width:0;width:100%;box-sizing:border-box}
+#arena #start .title-panel:has(:is([data-scene="online"],[data-scene="code"]):not([hidden])){width:min(440px,100%)!important;max-width:440px!important;margin:auto!important;display:block!important;padding:clamp(12px,3vmin,24px)!important}
+#arena #start :is([data-scene="online"],[data-scene="code"]):not([hidden]){gap:clamp(8px,2vmin,16px);text-align:left}
+#arena #start .title-panel:has(.home47:not([hidden])){height:100%!important;min-height:0;max-width:1600px!important;box-sizing:border-box;padding:0!important}
+#arena #start .home47:not([hidden]){height:100%!important;min-height:0;grid-template-rows:auto minmax(0,1fr) auto!important;gap:clamp(8px,2.4vh,22px)!important}
+#arena #start .home47 .homeGrid47{height:100%!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,.65fr)!important}
+#arena #soloNotice70:empty{display:none}
+#arena #start .back{position:static!important;inset:auto!important;align-self:flex-start;justify-self:start;order:-1;width:auto;min-width:80px;min-height:32px;margin:0 0 4px!important;flex-shrink:0;text-align:left}
+#arena #guideHead66{flex-wrap:wrap;align-items:center;gap:12px}
+#arena #menu .heading{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+#arena #menu .heading button{order:-1;min-width:80px}
+#arena #weaponClose42{left:max(12px,env(safe-area-inset-left));right:auto!important;top:max(10px,env(safe-area-inset-top))}
+#arena #loadout31 .loadoutPanel31{padding-top:56px!important}
+#arena #virtualKeyboard[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#arena #virtualKeyboard:not([hidden]){background:#162332!important;z-index:50!important}
+#arena #virtualKeyboard .keyboardPanel{width:min(580px,100%)!important;max-width:580px!important}
+@media(max-height:350px){#arena #start .home47:not([hidden]){min-height:240px}#arena #start .title-panel:has(.home47:not([hidden])){min-height:240px}}
+#arena #roomSheet69 header{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+#arena #roomClose69{order:-1;min-width:80px}
+#arena #weaponPage48 #weaponClose31{display:none} /* global left-top back button remains available */
