@@ -244,3 +244,11 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-touch-c
 
 /* V87: hidden state takes precedence over legacy scene layout selectors. */
 #arena #start[hidden],#arena #start[hidden]:has(.home47:not([hidden])),#arena #start[hidden]:has(#intro70:not([hidden])){display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+#gyroReset90{font-size:10px;line-height:1.1;border-color:#24e3c3;}#gyroReset90[hidden]{display:none!important;}
+
+/* V91: equal fixed skill slots; independent of label and cooldown length. */
+#arena #abilityHud48 .abilitySlots48{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0;gap:6px;align-items:stretch}
+#arena #abilityHud48 .abilitySlot48{box-sizing:border-box;width:100%;min-width:0;max-width:none;height:clamp(34px,7vh,48px);grid-template-columns:clamp(18px,3vh,23px) minmax(0,1fr);grid-template-rows:1fr 1fr;overflow:hidden;padding:3px 4px;gap:0 3px}
+#arena #abilityHud48 .abilitySlot48 .icon48,#arena #abilityHud48 .abilitySlot48 svg{width:clamp(18px,3vh,23px);height:clamp(18px,3vh,23px)}
+#arena #abilityHud48 .abilitySlot48 b,#arena #abilityHud48 .abilitySlot48 small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(8px,1.6vh,10px);line-height:1.1}
