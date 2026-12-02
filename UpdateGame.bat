@@ -22,7 +22,7 @@ choice /c YN /m "Commit game changes and push to origin/main"
 if errorlevel 2 goto cancelled
 git add -A -- package.json server.js simulation.js rooms.js public test balance.example.json UpdateGame.bat
 if errorlevel 1 goto failed
-for %%F in (package-lock.json render.yaml .gitignore README.md UPDATE_V81.md) do if exist "%%F" (
+for %%F in (package-lock.json render.yaml .gitignore README.md UPDATE_V98.md) do if exist "%%F" (
   git add -- "%%F"
   if errorlevel 1 goto failed
 )
@@ -56,7 +56,7 @@ goto failed
 echo Switch to the main branch before running this script.
 goto failed
 :nofiles
-echo The game server files are missing. Install the V81 project first.
+echo The game server files are missing. Install the AZULIKE project first.
 goto failed
 :cancelled
 echo Cancelled. No changes were staged by this script.
