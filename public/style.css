@@ -379,3 +379,6 @@ button{touch-action:manipulation;}
 /* V102: virtual pointer is inside fullscreen root; visible in locked menus. */
 #arena #virtualCursor69:not([hidden]){display:block!important;z-index:10000;}
 html.locked69,html.locked69 *{cursor:none!important;}
+
+/* V103: composited virtual pointer */
+#arena #virtualCursor69{left:0;top:0;filter:none;will-change:transform;transition:none!important;pointer-events:none!important;}

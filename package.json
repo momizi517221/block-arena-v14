@@ -1,1 +1,1 @@
-{"name":"block-arena","version":"102.0.0","private":true,"scripts":{"start":"node server.js","test":"node --test test/*.test.js"},"engines":{"node":">=22"},"dependencies":{"ws":"^8.18.3"}}
+{"name":"block-arena","version":"104.0.0","private":true,"scripts":{"start":"node server.js","test":"node --test test/*.test.js"},"engines":{"node":">=22"},"dependencies":{"ws":"^8.18.3"}}
