@@ -50,7 +50,7 @@
       "name": "スナイパー",
       "damage": 25,
       "headDamage": 35,
-      "fireInterval": 0.6,
+      "fireInterval": 0.4,
       "magazine": 6,
       "reload": 1.8,
       "speed": 1,
@@ -60,7 +60,7 @@
       "pellets": 1,
       "spread": 0,
       "chargeTime": 0.9,
-      "cockMax": 0.6
+      "cockMax": 0.4
     }
   },
   "balance": {
@@ -68,7 +68,7 @@
     "regenSeconds": 5,
     "regenAmount": 1,
     "autoHealSeconds": 1,
-    "autoHealAmount": 16
+    "autoHealAmount": 5.333333333333333
   },
   "config": {
     "size": 0.55,
@@ -77,7 +77,7 @@
     "jumpPower": 10.8,
     "gravity": 33.75,
     "turnSpeed": 12,
-    "speed": 8.28,
+    "speed": 4.14,
     "fireInterval": 0.14,
     "damage": 5,
     "headDamage": 15,
