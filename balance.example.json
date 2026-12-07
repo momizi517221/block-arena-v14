@@ -2,19 +2,19 @@
   "weapons": {
     "smg": {
       "name": "サブマシンガン",
-      "damage": 4,
+      "damage": 5,
       "headDamage": 10,
-      "fireInterval": 0.09,
-      "magazine": 30,
-      "reload": 1.4,
-      "speed": 0.6,
+      "fireInterval": 0.075,
+      "magazine": 45,
+      "reload": 1.2,
+      "speed": 1,
       "adsSpeed": 0.85,
       "zoom": 1.3,
       "range": 15,
       "pellets": 1,
       "spread": 0,
       "chargeTime": 1,
-      "rateBonus": 0.3
+      "rateBonus": 0.5
     },
     "shotgun": {
       "name": "ショットガン",
@@ -23,7 +23,7 @@
       "fireInterval": 0.85,
       "magazine": 8,
       "reload": 2,
-      "speed": 0.8,
+      "speed": 1,
       "adsSpeed": 0.8,
       "zoom": 1.2,
       "range": 13,
@@ -34,12 +34,12 @@
     },
     "assault": {
       "name": "アサルトライフル",
-      "damage": 4,
+      "damage": 10,
       "headDamage": 14,
-      "fireInterval": 0.14,
+      "fireInterval": 0.09,
       "magazine": 30,
       "reload": 1.5,
-      "speed": 0.5,
+      "speed": 1,
       "adsSpeed": 0.75,
       "zoom": 1.6,
       "range": 25,
@@ -48,19 +48,19 @@
     },
     "sniper": {
       "name": "スナイパー",
-      "damage": 55,
-      "headDamage": 65,
-      "fireInterval": 2,
+      "damage": 25,
+      "headDamage": 35,
+      "fireInterval": 0.6,
       "magazine": 6,
-      "reload": 2.5,
-      "speed": 0.3,
+      "reload": 1.8,
+      "speed": 1,
       "adsSpeed": 0.4,
       "zoom": 3,
-      "range": 30,
+      "range": 45,
       "pellets": 1,
       "spread": 0,
-      "chargeTime": 3,
-      "cockMax": 2
+      "chargeTime": 0.9,
+      "cockMax": 0.6
     }
   },
   "balance": {
