@@ -393,3 +393,7 @@ html.locked69,html.locked69 *{cursor:none!important;}
 .tutorial105Active:has(#menu:not([hidden])) #tutorialSpot107{display:none!important}
 
 
+
+/* V110: settings row focus */
+#arena #settingsBody .line.navSelected,#arena #settingsBody .parameter.navSelected{outline:2px solid #ffdc38!important;outline-offset:2px;background-color:#e9cf7514;scroll-margin:10px;}
+#arena #settingsBody .navSelected :focus-visible{outline:none!important;box-shadow:none!important;}
