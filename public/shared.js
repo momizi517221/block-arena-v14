@@ -1617,12 +1617,37 @@ function park87(){
  zone('中央踊り場',0,0,14,14,4);
  return finish();
 }
-const builders={training,skypark:sky,port:yard,onsen:town,park:park87};if(only)return builders[only]();return Object.fromEntries(Object.entries(builders).map(([id,fn])=>[id,fn()]));}
+function tutorial105(){
+ st={id:'tutorial105',name:'BASIC TRAINING COURSE',walls:[],platforms:[],ramps:[],spawns:[[0,0,0]],targets:[[17,10,0]],bounds:[-4,30,-4,15],zones:[],minGround12:-5,desc:'操作体験コース'}; V=[];portFaces=[];
+ block(0,4.5,4,15,1,-1,C.stone,'floor');block(5.5,10,7,4,1,-1,C.stone,'floor');block(19.55,10,17.1,6,1,-1,C.stone,'floor');
+ block(-2.15,4.5,.3,15,2.5,0,C.dark);block(2.15,2.5,.3,11,2.5,0,C.dark);block(3.5,12.15,11,.3,2.5,0,C.dark);block(5.5,7.85,7,.3,2.5,0,C.dark);block(0,-3.15,4,.3,2.5,0,C.dark);
+ block(28.25,10,.4,6,3,0,C.dark);block(23.5,8.5,.65,2.5,2.2,0,C.dark);block(19.55,6.85,17.1,.3,1.8,0,C.dark);block(19.55,13.15,17.1,.3,1.8,0,C.dark);
+ for(let z=0;z<10;z+=2)floor(0,z,.17,1.25,C.teal,.016);for(let x=3;x<9;x+=1.5)floor(x,10,.8,.17,C.teal,.016);
+ for(let x of [8.75,11.25])floor(x,10,.35,3.9,C.gold,.018);for(let x of [12,16,20,24,27])floor(x,10,.08,5.6,C.teal,.018);
+ // V6: architectural finishes, inset lighting, service machinery and distinct floor zones.
+ const navy=[.12,.22,.31],steel=[.48,.61,.69],light=[.38,.92,.94],amber=[.98,.72,.23];
+ for(let z=-2;z<=10;z+=2){for(let x of [-1.89,1.89]){if(x>0&&z>7)continue;cube(x,z,.12,.19,2.35,0,steel);cube(x,z,.14,.95,.12,1.86,light);cube(x,z,.15,.85,.13,.12,navy);}floor(0,z,3.5,.035,steel,.023);}
+ for(let z=-1;z<7;z+=2){cube(0,z,4.2,.17,.22,2.55,steel);cube(0,z,1.8,.19,.045,2.52,light);}
+ for(let x=3;x<=8;x+=1.25){cube(x,12.02,.16,.12,2.3,0,steel);cube(x,7.98,.16,.12,2.3,0,steel);cube(x,10,.12,4.2,.14,2.65,steel);floor(x,10,.035,3.65,steel,.024);}
+ for(let x of [8.72,11.28])for(let z=8.22;z<11.91;z+=.42)floor(x,z,.28,.18,navy,.028);
+ // Machinery below the jump, never a landing surface.
+ for(let z=8.25;z<12;z+=.65){cube(10,z,1.75,.38,.28,-2.1,steel);cube(10,z,1.6,.13,.05,-1.79,amber);}
+ for(let x=12;x<28;x+=1.6){for(let z of [7.02,12.98]){cube(x,z,.13,.12,1.72,0,steel);cube(x,z,1.05,.11,.09,1.44,light);cube(x,z,1.1,.15,.17,.10,navy);}floor(x,10,.035,5.65,steel,.032);}
+ for(let x of [13,15,17,19,21,23,25,27])for(let z of [7.5,12.5])floor(x,z,1.0,.10, x<19?amber:light,.024);
+ for(let x of [15,17,19]){floor(x,10,1.65,3.2,[.58,.67,.72],.025);floor(x,8.4,1.65,.08,amber,.03);floor(x,11.6,1.65,.08,amber,.03);}
+ for(let z of [7.35,12.65]){cube(16,z,1.1,.24,.65,0,navy);cube(16,z,.95,.25,.09,.66,light);cube(25.8,z,1.25,.30,.76,0,navy);cube(25.8,z,1.10,.32,.09,.77,amber);}
+ for(let z of [7.4,9,11,12.6]){cube(28.02,z,.14,.24,2.6,0,steel);cube(27.99,z,.17,.14,1.4,.55,light);}
+ for(let z of [7.45,9.55]){cube(23.13,z,.10,.13,2.12,0,amber);}cube(23.5,8.5,.70,2.55,.11,2.21,steel);
+ for(let x of [14.2,19.3,24.5]){cube(x,10,.24,6.15,.25,2.8,steel);cube(x,10,.26,2.7,.08,2.73,light);}
+ if(render)cleanPort12(); // clip coplanar overlap only in the tutorial mesh
+ st.mesh=new Float32Array(V);return st;
+}
+const builders={tutorial105,training,skypark:sky,port:yard,onsen:town,park:park87};if(only)return builders[only]();return Object.fromEntries(Object.entries(builders).map(([id,fn])=>[id,fn()]));}
 const stages=makeStages74();Object.defineProperty(stages,'classic',{value:classicStage,enumerable:false});const battleStages74=['skypark','port','onsen','park'];let stage=classicStage;
 function stageMeshData74(id){return Object.hasOwn(stages,id)&&id!=='classic'?makeStages74(true,id).mesh:null}
 const dummyPoints74=[[0,-12],[0,9],[-7,2],[7,2],[-14,-8],[14,1],[-4,17],[4,-17],[-16,4],[16,-4]];
 // Ground-level spawn positions, deterministic and distributed; never inside props or water.
-for(const q of Object.values(stages)){let old=q.spawns[0],candidates=[];for(let x=q.bounds[0]+2;x<q.bounds[1]-1;x+=2)for(let z=q.bounds[2]+2;z<q.bounds[3]-1;z+=2){if(q.id==='onsen'&&Math.abs(x)<6.2)continue;if(q.track29?.some(([a,b])=>x>a-.5&&x<b+.5))continue;if(q.water41&&(z>14.2||q.water41.canal.some(([a,b,c,d])=>x>a-.5&&x<b+.5&&z>c-.5&&z<d+.5)))continue;if(q.ramps.some(a=>Math.abs((x-a.ax)*(a.bz-a.az)/a.length-(z-a.az)*(a.bx-a.ax)/a.length)<a.width/2+.6&&Math.hypot(x-(a.ax+a.bx)/2,z-(a.az+a.bz)/2)<a.length/2+1))continue;if(q.walls.concat(q.platforms).some(b=>b[5]<1.5&&b[3]>.01&&Math.abs(x-b[0])<b[2]/2+.65&&Math.abs(z-b[1])<b[4]/2+.65))continue;candidates.push([x,z])}let out=[old];while(out.length<20&&candidates.length){let best=0,dist=-1;for(let i=0;i<candidates.length;i++){let d=Math.min(...out.map(v=>Math.hypot(v[0]-candidates[i][0],v[1]-candidates[i][1])));if(d>dist){best=i;dist=d}}out.push(candidates.splice(best,1)[0])}q.spawns=out;}
+for(const q of Object.values(stages)){if(q.id==='tutorial105')continue;let old=q.spawns[0],candidates=[];for(let x=q.bounds[0]+2;x<q.bounds[1]-1;x+=2)for(let z=q.bounds[2]+2;z<q.bounds[3]-1;z+=2){if(q.id==='onsen'&&Math.abs(x)<6.2)continue;if(q.track29?.some(([a,b])=>x>a-.5&&x<b+.5))continue;if(q.water41&&(z>14.2||q.water41.canal.some(([a,b,c,d])=>x>a-.5&&x<b+.5&&z>c-.5&&z<d+.5)))continue;if(q.ramps.some(a=>Math.abs((x-a.ax)*(a.bz-a.az)/a.length-(z-a.az)*(a.bx-a.ax)/a.length)<a.width/2+.6&&Math.hypot(x-(a.ax+a.bx)/2,z-(a.az+a.bz)/2)<a.length/2+1))continue;if(q.walls.concat(q.platforms).some(b=>b[5]<1.5&&b[3]>.01&&Math.abs(x-b[0])<b[2]/2+.65&&Math.abs(z-b[1])<b[4]/2+.65))continue;candidates.push([x,z])}let out=[old];while(out.length<20&&candidates.length){let best=0,dist=-1;for(let i=0;i<candidates.length;i++){let d=Math.min(...out.map(v=>Math.hypot(v[0]-candidates[i][0],v[1]-candidates[i][1])));if(d>dist){best=i;dist=d}}out.push(candidates.splice(best,1)[0])}q.spawns=out;}
 // Onsen spawn coordinates use [x,z,y]; other stages retain their existing [x,z] format.
 stages.training.spawns=[[0,-17,0],...Array.from({length:19},(_,i)=>[-9+(i%10)*2,-18+(i>=10?2:0),0])];
 stages.onsen.spawns=[[-22,-22,0],[36,2,2],[-35,27,9],[14,-16,0],[-35,3,5.7],[21,27,4.5],[-35,-34,0],[17,-3,2],[-11,26,9],[36,-33,0],[-11,2,5.7],[6,34,4.5],[-36,-17,0],[20,11,2],[-22,34,9],[7,-34,0],[-23,11,5.7],[36,32,4.5],[-33,10,5.7],[6,11,2]];
@@ -1896,5 +1921,5 @@ function advice63(previous,p,targets,world,now,autoHeal=false,full=true){
 function touchWeapon84(p){if(stage.id!=='training'||p.hp<=0)return null;const radius=.32*config.size,head=p.y+2.48*config.size;let hit=null;for(const r of stage.weaponRacks83){if(Math.abs(r.x-p.x)<=1.12+radius&&Math.abs(r.z-p.z)<=.45+radius&&p.y<=r.y+.28&&head>=r.y-.25){hit=r;break;}}if(hit&&p.weapon!==hit.id)equip(p,hit.id);return hit;}
 
 
-return{buildVersion:"V104",rewardHeal98,paint97,jamTick97,faceCenter78,trainingPatrol85,touchWeapon84,stageMeshData74,battleStages74,parkTargets74,parkDummyStep74,abilityEnergy72,abilityStatus72,activeAbility71,dashDisplay71,clearAbility71,weaponRange70,adsAllowed64,guideWalk64,advice63,lookFrame63,stableGuide62,guidePath62,lookDelta62,lookStep62,trainingCamera62,trainingBots59,trainingBotStep59,tactical58,grappleSlide56,protected55,networkClock54,networkSample54,networkPlayout54,qualityScale54,autoTarget53,nearby53,interpolationTime52,settleGround52,abilityTapWindow,createAbilityTap,stages,setStage,stageId,respawnPoint49,withStage,insideStage,rampAt,abilityConfig,skills48,ults48,abilityInit,abilityWorld,abilityEquip,abilityUse,abilityTick,abilityDeath,abilityMove,abilityAim,abilityVolley,resolveWeapon100,abilityPublic,abilityLOS,abilityWallHit,resetTrait,weaponInput,shotInterval,finishShot,traitDescription,weapons,weaponIds,weaponFor,balance,equip,exportBalance,applyBalance,fireVolley,combat,damageFor,clamp,ad,walls,platforms,solids,config,spawns,overlap,blocked,groundAt,camBlocked,raybox,wallRay,makePlayer,movement,cameraFor,aimTarget,bob,aimBody,muzzlePos,fire,encodeSnapshot,decodeSnapshot};
+return{buildVersion:"V105",rewardHeal98,paint97,jamTick97,faceCenter78,trainingPatrol85,touchWeapon84,stageMeshData74,battleStages74,parkTargets74,parkDummyStep74,abilityEnergy72,abilityStatus72,activeAbility71,dashDisplay71,clearAbility71,weaponRange70,adsAllowed64,guideWalk64,advice63,lookFrame63,stableGuide62,guidePath62,lookDelta62,lookStep62,trainingCamera62,trainingBots59,trainingBotStep59,tactical58,grappleSlide56,protected55,networkClock54,networkSample54,networkPlayout54,qualityScale54,autoTarget53,nearby53,interpolationTime52,settleGround52,abilityTapWindow,createAbilityTap,stages,setStage,stageId,respawnPoint49,withStage,insideStage,rampAt,abilityConfig,skills48,ults48,abilityInit,abilityWorld,abilityEquip,abilityUse,abilityTick,abilityDeath,abilityMove,abilityAim,abilityVolley,resolveWeapon100,abilityPublic,abilityLOS,abilityWallHit,resetTrait,weaponInput,shotInterval,finishShot,traitDescription,weapons,weaponIds,weaponFor,balance,equip,exportBalance,applyBalance,fireVolley,combat,damageFor,clamp,ad,walls,platforms,solids,config,spawns,overlap,blocked,groundAt,camBlocked,raybox,wallRay,makePlayer,movement,cameraFor,aimTarget,bob,aimBody,muzzlePos,fire,encodeSnapshot,decodeSnapshot};
 });
