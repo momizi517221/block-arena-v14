@@ -405,3 +405,15 @@ html.locked69,html.locked69 *{cursor:none!important;}
 #arena #intro70 .introActions70{display:grid;gap:8px;width:min(88%,340px);margin:0!important}#arena #intro70 .introActions70 button:not([hidden]){display:block!important;width:100%;min-height:44px;white-space:normal;font-size:clamp(12px,2.3vmin,16px)}#arena #intro70 .introActions70 [hidden]{display:none!important}#arena #intro70 #startPrompt84{animation:none;font-size:11px;white-space:normal}#launchNotice112,#installHelp112{margin:0;white-space:normal;line-height:1.4;font-size:12px;color:#d2e9ef}#launchNotice112:empty{display:none}
 @media (orientation:portrait){#arena.mobile61 #intro70 .introWrap70 h1{font-size:clamp(42px,16vw,105px)!important}#arena.mobile61 #intro70 .introActions70{width:min(90%,360px)}}
 @media (max-height:380px) and (orientation:landscape){#arena #intro70 .introWrap70{gap:3px!important}#arena #intro70 .introWrap70 h1{font-size:clamp(35px,12vh,70px)!important}#arena #intro70 .introActions70{gap:3px}#arena #intro70 .introActions70 button:not([hidden]){min-height:36px}}
+/* V113: centered diamond cursor; the visual response does not alter its hit point. */
+#arena #virtualCursor69{width:28px;height:28px;color:#80d5e3;pointer-events:none!important;filter:none;contain:layout style;}
+#arena #virtualCursor69 svg{display:block;width:100%;height:100%;transform-origin:center;pointer-events:none;}
+#arena #virtualCursor69[data-state="hover"],#arena #virtualCursor69[data-state="pressed"]{color:#ffdc65;}
+#arena #virtualCursor69[data-state="disabled"]{color:#9aa6aa;}
+#arena #virtualCursor69[data-state="pressed"] svg{transform:scale(.78);}
+#arena.launching113 #intro70 .introActions70>button,#arena.launching113 #intro70 #startPrompt84,#arena.launching113 #intro70 #installHelp112{display:none!important;}
+#arena.launching113 #intro70 #launchNotice112{display:block;position:relative;letter-spacing:.25em;text-align:center;padding-top:14px;color:#bceaf1;}
+#arena.launching113 #intro70 #launchNotice112::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:#425963;}
+#arena.launching113 #intro70 #launchNotice112::after{content:'';position:absolute;left:0;top:0;height:3px;background:#80d5e3;width:100%;transform-origin:left;animation:launchProgress113 3s linear both;}
+@keyframes launchProgress113{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#arena.launching113 #intro70 #launchNotice112::after{animation:none;}}
