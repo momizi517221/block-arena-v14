@@ -68,7 +68,7 @@
     "regenSeconds": 5,
     "regenAmount": 1,
     "autoHealSeconds": 1,
-    "autoHealAmount": 20
+    "autoHealAmount": 16
   },
   "config": {
     "size": 0.55,
@@ -77,7 +77,7 @@
     "jumpPower": 10.8,
     "gravity": 33.75,
     "turnSpeed": 12,
-    "speed": 9.2,
+    "speed": 8.28,
     "fireInterval": 0.14,
     "damage": 5,
     "headDamage": 15,
