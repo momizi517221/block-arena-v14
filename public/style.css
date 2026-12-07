@@ -430,23 +430,23 @@ html.locked69,html.locked69 *{cursor:none!important;}
 #arena :is(#menu,#roomSettings69,#loadout31,#start,#resultPanel) .navSelected{outline:2px solid var(--az-confirm)!important;outline-offset:-2px;}
 #arena :is(#menu,#roomSettings69,#loadout31,#start,#resultPanel) :is(.eyebrow,.homeKicker47){color:var(--az-accent);letter-spacing:.14em;}
 #arena #start:has(.home47:not([hidden])),#arena #roomSettings69,#arena #loadout31,#arena #resultPanel,#arena #menu:has(#settingsBody:not([hidden])){background:var(--az-bg)!important;}
-#arena #start .title-panel:has(.home47:not([hidden])){width:100%!important;height:100%!important;max-width:none!important;min-height:0!important;}
-#arena #start .home47:not([hidden]){width:100%;height:100%!important;min-height:0!important;max-width:none;grid-template-rows:auto minmax(0,1fr) auto!important;gap:var(--az-space)!important;}
-#arena #start .home47 .homeGrid47{height:100%!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.6fr) minmax(0,1fr)!important;gap:var(--az-space)!important;}
-#arena #start .home47 .tile47{position:relative;min-width:0;min-height:0!important;height:100%;padding:clamp(6px,2vmin,24px)!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;background:linear-gradient(130deg,#26343f,#182630)!important;border:1px solid var(--az-rule);overflow:hidden;box-sizing:border-box;}
-#arena #start .home47 .onlineBig70{grid-column:1/8;grid-row:1;background:linear-gradient(125deg,#1c2c37,#3e606f)!important;}
-#arena #start .home47 .soloBig70{grid-column:8/13;grid-row:1;background:linear-gradient(125deg,#202d37,#344b5a)!important;}
-#arena #start .home47 .train47{grid-column:1/4;grid-row:2;}#arena #start .home47 .tutorial47{grid-column:4/7;grid-row:2;}#arena #start .home47 .profile47{grid-column:7/10;grid-row:2;}#arena #start .home47 .settings47{grid-column:10/13;grid-row:2;}
-#arena #start .home47 .tile47::before{content:'';position:absolute;top:0;left:0;width:24%;height:2px;background:var(--az-accent);}
-#arena #start .home47 .tile47 strong{position:relative;z-index:2;max-width:100%;font-size:clamp(10px,3.4vmin,34px)!important;line-height:1.15;white-space:nowrap;letter-spacing:0;}
-#arena #start .home47 :is(.onlineBig70,.soloBig70) strong{font-size:clamp(16px,5.5vmin,56px)!important;}
-#arena #start .home47 .ey70{position:absolute;top:clamp(5px,1.6vmin,20px);left:clamp(6px,2vmin,24px);font-size:clamp(8px,1.5vmin,15px);letter-spacing:.13em;color:var(--az-accent);}
-#arena #start .home47 .sub70{font-size:clamp(9px,1.8vmin,18px);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
-#arena #start .home47 .tile47>svg{position:absolute;right:7%;top:15%;width:30%;height:45%;opacity:.55;}
-#arena #start .home47 .tileModels84{position:absolute;right:0;top:10%;width:65%;height:75%;pointer-events:none;}
-#arena #start .home47 .tileModels84 canvas{max-height:100%;object-fit:contain;}
-#arena #start .home47 #titleHeader70 h2{font-size:clamp(24px,6vmin,64px);line-height:1;margin:0;}
-#arena #start .home47 #titleHeader70 p{font-size:clamp(9px,1.7vmin,16px);margin:3px 0;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #arena #roomSettings69 #roomSheet69{background:var(--az-bg)!important;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--az-space);padding:var(--az-space)!important;overflow:auto!important;}
 #arena #roomSheet69 header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:var(--az-space);margin:0;padding:0 0 6px;flex-wrap:nowrap;border-bottom:1px solid var(--az-rule);}
 #arena #roomSheet69 header h2{font-size:clamp(16px,4.5vmin,34px);font-style:normal;margin:0;white-space:nowrap;}
@@ -528,4 +528,41 @@ html.locked69,html.locked69 *{cursor:none!important;}
 #arena.mobile61 #abilityHud48 .energyGroup72{width:min(33%,240px)!important;}
 #arena.mobile61 #abilityHud48 .abilitySlot48{width:clamp(54px,9%,82px)!important;height:32px!important;}
 #arena.mobile61 #abilityHud48 #centralWeapon100{width:70px;}
-@media(max-height:420px){#arena #roomFooter114 #modeHint68{font-size:8px;}#arena #start .home47 #titleHeader70 p{display:none;}#arena #start .home47 .tile47 strong{font-size:clamp(10px,3.1vmin,24px)!important;}#arena #start .home47 :is(.onlineBig70,.soloBig70) strong{font-size:clamp(16px,5vmin,30px)!important;}#arena #roomSettings69 #roomSheet69{gap:5px;}#arena #loadout31 .loadoutPanel31{gap:4px;}#arena #resultPanel{gap:5px;}}
+@media(max-height:420px){#arena #roomFooter114 #modeHint68{font-size:8px;}#arena #roomSettings69 #roomSheet69{gap:5px;}#arena #loadout31 .loadoutPanel31{gap:4px;}#arena #resultPanel{gap:5px;}}
+
+/* V115: safe content bounds and independent screen layers. */
+#arena{--safe-l115:clamp(18px,3vmin,36px);--safe-r115:var(--safe-l115);--safe-t115:clamp(12px,2vmin,24px);--safe-b115:var(--safe-t115);--inset-l115:env(safe-area-inset-left,0px);--inset-r115:env(safe-area-inset-right,0px);--inset-t115:env(safe-area-inset-top,0px);--inset-b115:env(safe-area-inset-bottom,0px);}
+#arena.mobile61{--safe-l115:clamp(20px,5vmin,32px);--safe-r115:var(--safe-l115);--safe-t115:12px;--safe-b115:12px;}
+#arena.rotated26{--inset-l115:env(safe-area-inset-top,0px);--inset-r115:env(safe-area-inset-bottom,0px);--inset-t115:env(safe-area-inset-right,0px);--inset-b115:env(safe-area-inset-left,0px);}
+#arena #start:not(:has(#intro70:not([hidden]))),#arena #menu,#arena #loadout31,#arena #roomSettings69,#arena #resultPanel,#arena #virtualKeyboard{box-sizing:border-box!important;padding:calc(var(--safe-t115) + var(--inset-t115)) calc(var(--safe-r115) + var(--inset-r115)) calc(var(--safe-b115) + var(--inset-b115)) calc(var(--safe-l115) + var(--inset-l115))!important;}
+#arena #start:has(.home47:not([hidden])){display:flex!important;align-items:center;justify-content:center;}
+#arena #start .title-panel:has(.home47:not([hidden])){height:100%!important;min-height:0!important;width:100%!important;max-width:1600px!important;}
+#arena #start .home47:not([hidden]){min-height:0!important;}
+#arena #start .home47 .homeGrid47{min-height:0;}
+#arena #start .home47 .tile47{min-height:0;min-width:0;overflow:hidden;}
+#arena #start .home47 .tile47 strong{white-space:nowrap;font-size:clamp(12px,3.2vmin,30px)!important;}
+#arena #start .home47 :is(.onlineBig70,.soloBig70) strong{font-size:clamp(16px,5vmin,48px)!important;}
+#arena #roomSettings69{background:#111820!important;align-items:center!important;justify-content:center!important;}
+#arena #roomSettings69 #roomSheet69{background:#19252e!important;width:min(100%,1250px)!important;max-width:1250px!important;height:100%!important;max-height:760px!important;margin:auto!important;padding:clamp(6px,1.5vmin,18px)!important;overflow:auto!important;}
+#arena #roomFooter114{align-items:center;gap:6px;}
+#arena #roomFooter114 #roomActions68{justify-content:flex-end;}
+#arena #roomFooter114 #roomActions68 button,#arena #roomFooter114 #roomActions68 #readyBtn{flex:0 1 auto!important;width:clamp(85px,16vw,180px)!important;min-height:28px!important;height:clamp(28px,5.5vmin,42px)!important;font-size:clamp(10px,1.8vmin,15px)!important;padding:4px 8px!important;box-shadow:none!important;}
+#arena #roomFooter114 #readyBtn{font-weight:700!important;}
+#arena:has(#roomSettings69:not([hidden])) :is(#hud36,#abilityHud48,#touch,#aim,#scope32,#traitHud46,#feed,#names,#matchTimer,#trainingHud,#tacticRow61,#roomSummary101,#actionProgress,#streak67,#damage67,#protect55,#trainingHint100,#touchsettings){visibility:hidden!important;pointer-events:none!important;}
+#arena[data-phase100="intro"] :is(#traitHud46,#feed,#names,#actionProgress,#streak67,#damage67,#protect55,#trainingHint100,#trainingHud,#tacticRow61,#dead,#spectate68,#touchsettings,#abilityFx48,#hurt,#health,#lowHP58){visibility:hidden!important;pointer-events:none!important;}
+#arena #hud101Safe{padding:calc(var(--safe-t115) + var(--inset-t115)) calc(var(--safe-r115) + var(--inset-r115)) calc(var(--safe-b115) + var(--inset-b115)) calc(var(--safe-l115) + var(--inset-l115));}
+#arena #hud36 .hp85{width:clamp(115px,15vw,190px)!important;}
+#arena #hud36 .kills85{width:clamp(72px,9vw,120px)!important;}
+#arena.mobile61 #hud36 .hp85{width:108px!important;}#arena.mobile61 #hud36 .kills85{width:72px!important;}
+#arena #hud36 svg .plate{fill:#142630;fill-opacity:.78;stroke:none;}
+#arena #abilityHud48 :is(.abilitySlot48,#centralWeapon100,.energyGroup72){box-shadow:none!important;border-radius:2px!important;background:#142630bf!important;}
+#arena #abilityHud48 #direction58{border:0!important;background:#142630b8!important;}
+#arena.codePad115 #virtualKeyboard:not([hidden]){background:#101820b8!important;display:flex!important;align-items:center;justify-content:center;}
+#arena.codePad115 #virtualKeyboard .keyboardPanel{background:#19252e!important;width:min(420px,100%)!important;max-height:100%!important;padding:clamp(8px,2vmin,18px)!important;overflow:auto!important;}
+#arena.codePad115 #keyboardKeys{gap:5px;}
+#arena.codePad115 #keyboardKeys button{min-height:30px!important;padding:4px!important;}
+#arena #start[hidden],#arena #roomSettings69[hidden],#arena #virtualKeyboard[hidden]{display:none!important;visibility:hidden!important;}
+
+#arena #touchsettings{right:calc(var(--safe-r115) + var(--inset-r115))!important;top:calc(var(--safe-t115) + var(--inset-t115))!important;}
+#arena:has(#roomSettings69:not([hidden])) :is(#health,#killHud,#ammoHud,#roomStack48,#lockHint58,#lowHP58,#hurt,#overdrive69){visibility:hidden!important;pointer-events:none!important;}
+#arena:has(#roomSettings69:not([hidden])) #roomSheet69 #roomActions68{visibility:visible!important;pointer-events:auto!important;}
