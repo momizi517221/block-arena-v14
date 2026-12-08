@@ -593,3 +593,5 @@ html.locked69,html.locked69 *{cursor:none!important;}
 #arena.mobile61, #arena.mobile61 * {-webkit-tap-highlight-color:transparent;}
 #arena.mobile61:not(.gamepad123) :is(#roomCode,#codeKeyboard):is(:focus,:focus-visible,:active),
 #arena.mobile61:not(.gamepad123).codePad115 :is(#roomCode,#codeKeyboard,.navSelected):not(#virtualKeyboard *) {outline:none!important;box-shadow:none!important;filter:none!important;}
+/* V125: vote count stays within each stage card */
+#arena #roomConfig69 #stageChoices69 .voteCount125{display:block;font-size:clamp(11px,2.4vh,16px);font-weight:800;color:#e7f5f6;line-height:1.2;margin-top:3px}
