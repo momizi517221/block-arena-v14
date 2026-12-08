@@ -588,3 +588,8 @@ html.locked69,html.locked69 *{cursor:none!important;}
 #arena #padPointer123.hover123{border-color:#ffdc65;}
 #arena #padPointer123[hidden]{display:none!important;}
 #arena.codePad115 #virtualKeyboard{animation:none!important;transition:none!important;}
+
+/* V124: suppress browser touch feedback, preserving keyboard/gamepad selection. */
+#arena.mobile61, #arena.mobile61 * {-webkit-tap-highlight-color:transparent;}
+#arena.mobile61:not(.gamepad123) :is(#roomCode,#codeKeyboard):is(:focus,:focus-visible,:active),
+#arena.mobile61:not(.gamepad123).codePad115 :is(#roomCode,#codeKeyboard,.navSelected):not(#virtualKeyboard *) {outline:none!important;box-shadow:none!important;filter:none!important;}
