@@ -2,9 +2,9 @@
   "weapons": {
     "smg": {
       "name": "サブマシンガン",
-      "damage": 7,
-      "headDamage": 9,
-      "fireInterval": 0.1,
+      "damage": 9,
+      "headDamage": 11,
+      "fireInterval": 0.06,
       "magazine": 45,
       "reload": 1.2,
       "speed": 1,
@@ -42,7 +42,7 @@
       "speed": 1,
       "adsSpeed": 0.75,
       "zoom": 1.6,
-      "range": 25,
+      "range": 35,
       "pellets": 1,
       "spread": 0
     },
@@ -56,7 +56,7 @@
       "speed": 1,
       "adsSpeed": 0.4,
       "zoom": 3,
-      "range": 45,
+      "range": 50,
       "pellets": 1,
       "spread": 0,
       "chargeTime": 0.9,

@@ -566,3 +566,25 @@ html.locked69,html.locked69 *{cursor:none!important;}
 #arena #touchsettings{right:calc(var(--safe-r115) + var(--inset-r115))!important;top:calc(var(--safe-t115) + var(--inset-t115))!important;}
 #arena:has(#roomSettings69:not([hidden])) :is(#health,#killHud,#ammoHud,#roomStack48,#lockHint58,#lowHP58,#hurt,#overdrive69){visibility:hidden!important;pointer-events:none!important;}
 #arena:has(#roomSettings69:not([hidden])) #roomSheet69 #roomActions68{visibility:visible!important;pointer-events:auto!important;}
+
+/* V122 mobile stats: real flow layout, independent of legacy absolute HUD coordinates. */
+#arena.mobile61 #hud36{position:absolute!important;inset:calc(var(--safe-t115) + var(--inset-t115)) auto auto calc(var(--safe-l115) + var(--inset-l115))!important;width:max-content!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;transform:none!important;}
+#arena.mobile61 #hud36[hidden]{display:none!important;}
+#arena.mobile61 #hud36 > :is(.hp85,.kills85){position:relative!important;inset:auto!important;margin:0!important;transform:none!important;flex:none!important;grid-area:auto!important;filter:none;}
+#arena.mobile61 #hud36 > .hp85{width:calc(clamp(82px,26vmin,108px)*var(--stat122-size,1))!important;}
+#arena.mobile61 #hud36 > .kills85{width:calc(clamp(58px,18vmin,72px)*var(--stat122-size,1))!important;}
+#arena.mobile61 #hud36 > .ammo85{display:none!important;}
+#arena.mobile61 #hud36 > .hud101Off{display:none!important;}
+
+#arena:not(.mobile61) #hud36{inset:0!important;width:100%!important;height:100%!important;display:block!important;transform:none!important;}
+#arena:not(.mobile61) #hud36[hidden]{display:none!important;}
+#arena:not(.mobile61) #hud36 > .hud101Placed{position:absolute!important;left:var(--hud101-x,0px)!important;top:var(--hud101-y,0px)!important;right:auto!important;bottom:auto!important;}
+#arena:not(.mobile61) #hud36 > .ammo85{display:none!important;}
+
+/* V123 physical controls and gamepad cursor */
+#arena.physical123 #touchsettings,#arena.physical123 #warmPanel #roomSettingsBtn69,#arena.physical123 #warmPanel #warmEquip101,#arena.physical123 #warmPanel #warmReady101{display:none!important;}
+#arena #lobbyHint123{font-size:11px;color:#d4edf2;padding:7px 9px;background:#142630df;border:1px solid #688c99;white-space:nowrap;pointer-events:none;}
+#arena #padPointer123{position:absolute;z-index:10001;pointer-events:none;width:20px;height:20px;transform:translate(-50%,-50%);border:2px solid #80d5e3;border-radius:50%;box-shadow:0 0 0 1px #142630;}
+#arena #padPointer123.hover123{border-color:#ffdc65;}
+#arena #padPointer123[hidden]{display:none!important;}
+#arena.codePad115 #virtualKeyboard{animation:none!important;transition:none!important;}
