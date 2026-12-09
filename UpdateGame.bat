@@ -20,9 +20,9 @@ echo.
 echo Review the files above. Do not upload secrets or unrelated files.
 choice /c YN /m "Commit game changes and push to origin/main"
 if errorlevel 2 goto cancelled
-git add -A -- package.json server.js simulation.js rooms.js public test balance.example.json UpdateGame.bat
+git add -A -- package.json server.js simulation.js rooms.js treasure126.js public test balance.example.json UpdateGame.bat
 if errorlevel 1 goto failed
-for %%F in (package-lock.json render.yaml .gitignore README.md UPDATE_V98.md) do if exist "%%F" (
+for %%F in (package-lock.json render.yaml .gitignore README.md UPDATE_V98.md TREASURE_V126_SPEC.md UPDATE_V126.md UPDATE_V127.md UPDATE_V128.md) do if exist "%%F" (
   git add -- "%%F"
   if errorlevel 1 goto failed
 )
