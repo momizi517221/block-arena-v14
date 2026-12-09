@@ -1,5 +1,6 @@
 'use strict';
 (()=>{
+const versionLabel=document.getElementById('buildVersionLabel');if(versionLabel)versionLabel.textContent='AZULIKE / ONLINE TPS · '+Arena.buildVersion;
 let tutorial105Run=null;let roomSettings69=false,desktopReleased69=false,skillQueue72=[];const A=Arena,M=Models,S=Sounds,$=id=>document.getElementById(id),root=$('arena'),cv=$('cv'),gl=cv.getContext('webgl',{antialias:true,depth:true,alpha:false})||cv.getContext('webgl',{antialias:false,depth:true,alpha:false})||cv.getContext('experimental-webgl',{antialias:false,depth:true,alpha:false});if(!gl){$('startStatus').textContent='WebGL非対応';$('onlinePlay').disabled=$('play').disabled=true;return}
 const {clamp,ad}=A;let jumpHeld53=false,loadoutOpen31=false,mouseAds31=false,mouseFire31=false,shotHeld31=false,tapFire31=false,predictedAmmo31=null;let cfg={...A.config},fps=false,fov=90,tpsFov47=90,sensitivity=1,adsSensitivity45=.65,padSens47=1,padAds47=.65,touchSens47=1,touchAds47=.65,playing=false,online=false,menu=false,unlocked=false,character=0,quality=1.25;let aimAssistOn45=true,aimAssistStrength45=.25,aimAssistRange45=30,aimAssistAngle45=8*Math.PI/180,aimAssistLock45=null,mobileAssist94=.75;const damageMemory45=new Map(),combatStats45={dealt:0,received:0,byOpponent:new Map(),lastAttacker:null};
 let netCorrection57=0,netStats57=null;
