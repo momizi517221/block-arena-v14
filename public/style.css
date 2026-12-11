@@ -607,3 +607,13 @@ html.locked69,html.locked69 *{cursor:none!important;}
 @media(max-height:480px){#treasureHud126{width:clamp(120px,20vw,164px)}#treasurePanel126{width:min(43vw,295px);padding:6px;gap:4px;right:12px}.crystalSellSlot126 svg{max-height:35px}#treasureMini126{width:clamp(70px,23vmin,90px)}}
 
 #arena.touchPlaying #treasurePanel126{left:max(10px,env(safe-area-inset-left));right:auto;top:40%;transform:none;width:min(45vw,295px);min-width:0;max-height:56%}
+
+/* CRASHPARTY collaboration: external-game tile on mode select. */
+#arena #start .home47 .homeGrid47{grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,.65fr) clamp(42px,10vmin,76px)!important;}
+#arena #start .home47 .collabCrash{grid-column:1/-1;grid-row:4;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(6px,2vmin,20px);padding:4px clamp(10px,3vmin,28px);background:linear-gradient(105deg,#382b48,#26323e);border:1px solid #a884c8;border-left:4px solid #d1a4f3;color:#fff;}
+#arena #start .home47 .collabCrashInfo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;gap:1px;line-height:1.08;}
+#arena #start .home47 .collabCrashLabel{font-size:clamp(9px,1.65vmin,13px);font-weight:800;letter-spacing:.08em;color:#e2c2fa;white-space:nowrap;}
+#arena #start .home47 .collabCrash strong{font-size:clamp(16px,4vmin,30px)!important;letter-spacing:.035em;line-height:1.05;color:#fff;}
+#arena #start .home47 .collabCrashAction{display:flex;align-items:center;gap:6px;flex:0 0 auto;font-size:clamp(10px,2.3vmin,16px);font-weight:700;color:#f3e7fc;}
+#arena #start .home47 .collabCrashAction span{font-size:1.35em;line-height:1;}
+#arena #start .home47 .collabCrash:focus-visible{outline:2px solid var(--az-confirm);outline-offset:-3px;}
