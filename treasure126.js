@@ -1,7 +1,7 @@
 'use strict';
 const A=require('./public/shared');
 const RULES=Object.freeze({duration:300,killPoints:50,slots:5,marketMax:3,marketRadius:2,hold:3,warning:3,pickupRadius:.85,normalPrice:100,goldPrice:500,goldChance:.08});
-const TYPES=['attack','defense','speed','heal','skill','gold'];
+const TYPES=['attack','defense','speed','skill','gold'];
 const price=type=>type==='gold'?RULES.goldPrice:RULES.normalPrice;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const finite=p=>p&&[p.x,p.y,p.z].every(Number.isFinite);
