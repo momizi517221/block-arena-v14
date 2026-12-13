@@ -617,3 +617,11 @@ html.locked69,html.locked69 *{cursor:none!important;}
 #arena #start .home47 .collabCrashAction{display:flex;align-items:center;gap:6px;flex:0 0 auto;font-size:clamp(10px,2.3vmin,16px);font-weight:700;color:#f3e7fc;}
 #arena #start .home47 .collabCrashAction span{font-size:1.35em;line-height:1;}
 #arena #start .home47 .collabCrash:focus-visible{outline:2px solid var(--az-confirm);outline-offset:-3px;}
+
+/* V131 */
+#tacticRow61,#tacticArrow61,#tacticOn58,#tacticMode63{display:none!important}
+#menu label:has(#tacticOn58),#menu .line:has(#tacticMode63){display:none!important}
+#crouch131{font-size:clamp(9px,1.8vw,14px);line-height:1.1}
+#updateStatus131,#updateStatusMode131{font-size:12px;min-height:1em;color:#c2dce9;text-align:center}
+.updateReady131{border-color:#f4c36a!important;color:#f4c36a!important}
+#closed131{text-align:center;padding:32px}

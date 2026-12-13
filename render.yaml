@@ -7,3 +7,4 @@ services:
     buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /health
+    maxShutdownDelaySeconds: 300
