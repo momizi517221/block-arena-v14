@@ -625,3 +625,15 @@ html.locked69,html.locked69 *{cursor:none!important;}
 #updateStatus131,#updateStatusMode131{font-size:12px;min-height:1em;color:#c2dce9;text-align:center}
 .updateReady131{border-color:#f4c36a!important;color:#f4c36a!important}
 #closed131{text-align:center;padding:32px}
+
+/* V133: stable HUD and explicit local balance editor. */
+#arena #abilityHud48 .energyGroup72{width:clamp(104px,23vw,240px)!important;min-height:26px!important;box-sizing:border-box;}
+#arena #abilityHud48 .energyBar72:not([hidden]){display:block!important;height:7px!important;}
+#arena #abilityHud48 .energyBar72 i{position:absolute!important;height:100%;top:0;}
+#arena #abilityHud48 .energyLane72{display:grid!important;height:auto!important;}
+#arena #abilityHud48 .dashDots72[hidden]{display:none!important;}
+#arena #balanceFields31 input[type=number]{min-width:100px;max-width:45%;padding:6px 10px;font-variant-numeric:tabular-nums;}
+#arena #balanceJson31{width:100%;box-sizing:border-box;min-height:90px;max-height:24vh;resize:vertical;user-select:text;touch-action:auto;}
+#arena #general[hidden],#arena #admin[hidden],#arena #adminContent[hidden]{display:none!important;}
+
+#arena.mobile61 #abilityHud48 .energyGroup72{width:clamp(96px,19vw,165px)!important;}

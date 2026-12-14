@@ -8,7 +8,7 @@
   for(const p of (Array.isArray(value.parts)?value.parts:[]).slice(0,40)){
    if(!p||typeof p.id!=='string')continue;const a=all[p.id];if(!a||a.deleted||a.category==='body'||seen.has(a.id))continue;
    if(a.compatibleBodies?.length&&!a.compatibleBodies.includes(body.id))continue;
-   if(a.bodyId===body.id&&a.bodyVersion&&a.bodyVersion!==body.version)continue;
+   if(a.bodyId===body.id&&a.bodyVersion&&a.bodyVersion!==body.version&&!(a.bodyFitKey&&a.bodyFitKey===body.fitKey))continue;
    if(a.kind==='skinned'&&a.skeletonFingerprint!==body.skeletonFingerprint)continue;
    const colors={};for(const key of Object.keys(a.colorSlots||{}))if(color(p.colors?.[key]))colors[key]=p.colors[key];
    const occupied=result.parts.some(v=>all[v.id].category===a.category||a.exclusive?.includes(v.id)||a.exclusive?.includes(all[v.id].category));if(occupied)continue;

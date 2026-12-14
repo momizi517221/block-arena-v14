@@ -1,0 +1,482 @@
+{
+  "id": "44092079604a418db5059709e983d0db",
+  "name": "衣装交換・保存の検証【仮素材】",
+  "config": {
+    "schemaVersion": 1,
+    "catalogRevision": 85,
+    "bodyId": "4531f4f0a08647ca974cb62a6844d8b2",
+    "bodyVersion": 2,
+    "parts": [
+      {
+        "id": "e34e9d87699445bc8a6c1ff6faf79795",
+        "version": 1,
+        "colors": {
+          "main": "#ec91ba",
+          "sub": "#ffffff",
+          "accent": "#262635"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.4
+          ],
+          "size": [
+            0.25,
+            0.1
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "41abebc1a0d4464d9df371232259cf80",
+        "version": 1,
+        "colors": {
+          "main": "#ec91ba",
+          "sub": "#ffffff",
+          "accent": "#262635"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.34
+          ],
+          "size": [
+            0.25,
+            0.06
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "4ac9a150e2fe44dba2e1e326f331b7c2",
+        "version": 1,
+        "colors": {
+          "main": "#ec91ba",
+          "sub": "#ffffff",
+          "accent": "#262635"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.62
+          ],
+          "size": [
+            0.07,
+            0.035
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "6dbff3146fee4e99a4adabcb6ef3eea2",
+        "version": 3,
+        "colors": {
+          "main": "#f6a0c8",
+          "sub": "#ffffff",
+          "accent": "#262635"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.52
+          ],
+          "size": [
+            0.25,
+            0.13
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "a96b0b955f314ac58e9bb05afe988839",
+        "version": 3,
+        "colors": {
+          "main": "#f6a0c8",
+          "sub": "#f6f6fc",
+          "accent": "#262635"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.52
+          ],
+          "size": [
+            0.25,
+            0.13
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "c4aee7f8d1e649c7b857dbcaec382a7c",
+        "version": 2,
+        "colors": {
+          "main": "#f6a0c8",
+          "sub": "#ffffff",
+          "accent": "#262635"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.52
+          ],
+          "size": [
+            0.25,
+            0.13
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "f6d48d0f93ef4e63984371348c2d372e",
+        "version": 2,
+        "colors": {
+          "main": "#f6a0c8",
+          "sub": "#ffffff",
+          "accent": "#262635"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.52
+          ],
+          "size": [
+            0.25,
+            0.13
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "a31a2619038a4ca6a5e80a34a3bf575d",
+        "version": 5,
+        "colors": {
+          "main": "#ec91ba",
+          "sub": "#ffffff",
+          "accent": "#3c3845"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.52
+          ],
+          "size": [
+            0.25,
+            0.13
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "c759568156c942daab23f30c677e90a2",
+        "version": 4,
+        "colors": {
+          "main": "#ec91ba",
+          "sub": "#ffffff",
+          "accent": "#3c3845"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.52
+          ],
+          "size": [
+            0.25,
+            0.13
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "841b5d14889b4ee0835da008b429e2a5",
+        "version": 4,
+        "colors": {
+          "main": "#ec91ba",
+          "sub": "#ffffff",
+          "accent": "#3c3845"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.52
+          ],
+          "size": [
+            0.25,
+            0.13
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "282b0ad2295a4445aa558fe3019de641",
+        "version": 4,
+        "colors": {
+          "main": "#ec91ba",
+          "sub": "#f6f6fc",
+          "accent": "#262635"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.52
+          ],
+          "size": [
+            0.25,
+            0.13
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      },
+      {
+        "id": "d76c804871234586a4c3bc77a7c19117",
+        "version": 5,
+        "colors": {
+          "main": "#61c4ed",
+          "sub": "#f6a0c8",
+          "accent": "#262635"
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "visible": true,
+        "uv": {
+          "center": [
+            0.5,
+            0.52
+          ],
+          "size": [
+            0.25,
+            0.13
+          ],
+          "rotation": 0,
+          "mirror": false
+        }
+      }
+    ],
+    "skinColor": "#f7d5c7"
+  },
+  "updated": 1797154155.456323
+}
