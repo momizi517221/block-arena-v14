@@ -637,3 +637,12 @@ html.locked69,html.locked69 *{cursor:none!important;}
 #arena #general[hidden],#arena #admin[hidden],#arena #adminContent[hidden]{display:none!important;}
 
 #arena.mobile61 #abilityHud48 .energyGroup72{width:clamp(96px,19vw,165px)!important;}
+
+/* V135: each displayed skill icon is a real touch target; the HUD container remains transparent to input. */
+#arena.touchPlaying #abilityHud48{z-index:6;pointer-events:none!important;}
+#arena.touchPlaying #abilityHud48 :is(#skillIcon48,#ultIcon48):not(.hud101Off){pointer-events:auto!important;touch-action:none!important;cursor:pointer;}
+#arena.touchPlaying #abilityHud48 :is(#skillIcon48,#ultIcon48) *{pointer-events:none;}
+#arena .nameTag.ally135{z-index:2;white-space:nowrap;text-shadow:0 1px 3px #08151f,0 0 4px #08151f;}
+#arena .nameTag.edge135{max-width:140px;overflow:hidden;text-overflow:ellipsis;background:#142630d9;border:1px solid #8ac7ff;padding:2px 5px;border-radius:4px;}
+#arena :is(#matchCue100,#resultHero67,#winOverlay84)[data-team135="0"] :is(strong,#resultTitle67,#winTitle84){color:#8ac7ff!important;}
+#arena :is(#matchCue100,#resultHero67,#winOverlay84)[data-team135="1"] :is(strong,#resultTitle67,#winTitle84){color:#ff9090!important;}
